@@ -24,14 +24,7 @@ abstract class SyncthingActivity : ThemedAppCompatActivity(), ServiceConnection 
 	var service: SyncthingService? = null
 		private set
 
-	private val serviceConnectedListeners = LinkedList<OnServiceConnectedListener?>()
-
-	/**
-	 * To be used for Fragments.
-	 */
-	fun interface OnServiceConnectedListener {
-		fun onServiceConnected()
-	}
+	private val serviceConnectedListeners = LinkedList<() -> Unit?>()
 
 	/**
 	 * Look for a Toolbar in the layout and bind it as the activity's actionbar with reasonable
@@ -63,8 +56,7 @@ abstract class SyncthingActivity : ThemedAppCompatActivity(), ServiceConnection 
 	override fun onServiceConnected(componentName: ComponentName?, iBinder: IBinder?) {
 		val syncthingServiceBinder = iBinder as SyncthingServiceBinder
 		this.service = syncthingServiceBinder.service
-		Stream.of<OnServiceConnectedListener?>(serviceConnectedListeners)
-			.forEach(Consumer { obj: OnServiceConnectedListener? -> obj!!.onServiceConnected() })
+		serviceConnectedListeners.forEach { it() }
 		serviceConnectedListeners.clear()
 	}
 
@@ -75,11 +67,11 @@ abstract class SyncthingActivity : ThemedAppCompatActivity(), ServiceConnection 
 	/**
 	 * Used for Fragments to use the Activity's service connection.
 	 */
-	fun registerOnServiceConnectedListener(listener: OnServiceConnectedListener) {
+	fun registerOnServiceConnectedListener(onServiceConnectedListener: () -> Unit) {
 		if (this.service != null) {
-			listener.onServiceConnected()
+			onServiceConnectedListener()
 		} else {
-			serviceConnectedListeners.addLast(listener)
+			serviceConnectedListeners.addLast(onServiceConnectedListener)
 		}
 	}
 

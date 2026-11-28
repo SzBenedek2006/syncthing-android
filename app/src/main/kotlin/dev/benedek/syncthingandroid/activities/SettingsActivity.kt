@@ -28,7 +28,7 @@ import dev.benedek.syncthingandroid.util.Util
 import dev.benedek.syncthingandroid.viewmodel.SettingsViewModel
 import me.zhanghai.compose.preference.isDefaultPreferenceFlowAndroidLongSupportEnabled
 
-class SettingsActivity : SyncthingActivity(), SyncthingActivity.OnServiceConnectedListener {
+class SettingsActivity : SyncthingActivity() {
 
 	val viewModel: SettingsViewModel by viewModels()
 
@@ -49,7 +49,7 @@ class SettingsActivity : SyncthingActivity(), SyncthingActivity.OnServiceConnect
 				)
 			}
 		)
-		registerOnServiceConnectedListener(this)
+		registerOnServiceConnectedListener(::onServiceConnected)
 
 
 
@@ -129,7 +129,7 @@ class SettingsActivity : SyncthingActivity(), SyncthingActivity.OnServiceConnect
 	}
 
 
-	override fun onServiceConnected() {
+	fun onServiceConnected() {
 		service?.let { viewModel.setService(it) }
 	}
 

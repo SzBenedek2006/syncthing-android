@@ -28,7 +28,6 @@ import androidx.preference.PreferenceManager
 import com.google.common.io.Files
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.activities.FolderPickerActivity.Companion.createIntent
-import dev.benedek.syncthingandroid.activities.SyncthingActivity.OnServiceConnectedListener
 import dev.benedek.syncthingandroid.databinding.ActivityShareBinding
 import dev.benedek.syncthingandroid.model.Folder
 import dev.benedek.syncthingandroid.service.SyncthingService
@@ -54,7 +53,7 @@ import java.util.Date
  * [.getDisplayNameForUri] and [.getDisplayNameFromContentResolver] are taken from
  * ownCloud Android {@see https://github.com/owncloud/android/blob/79664304fdb762b2e04f1ac505f50d0923ddd212/src/com/owncloud/android/utils/UriUtils.java#L193}
  */
-class ShareActivity : StateDialogActivity(), OnServiceConnectedListener {
+class ShareActivity : StateDialogActivity() {
 
 	private val viewModel: ShareViewModel by viewModels()
 	private val compose = true
@@ -94,7 +93,7 @@ class ShareActivity : StateDialogActivity(), OnServiceConnectedListener {
 		}
 
 
-	override fun onServiceConnected() {
+	fun onServiceConnected() {
 		service?.registerOnServiceStateChangeListener { currentState ->
 			if (currentState != SyncthingService.State.ACTIVE || api == null) return@registerOnServiceStateChangeListener
 
@@ -170,7 +169,7 @@ class ShareActivity : StateDialogActivity(), OnServiceConnectedListener {
 
 		if (!compose) window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
 
-		registerOnServiceConnectedListener(this)
+		registerOnServiceConnectedListener(::onServiceConnected)
 
 		if (!compose) {
 			subDirectoryTextView = findViewById(R.id.sub_directory_Textview)

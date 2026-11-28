@@ -52,7 +52,7 @@ class DeviceActivity : SyncthingActivity() {
 
 	public override fun onCreate(savedInstanceState: Bundle?) {
 		isCreateMode = intent.getBooleanExtra(EXTRA_IS_CREATE, false)
-		registerOnServiceConnectedListener { this.onServiceConnected() }
+		registerOnServiceConnectedListener(::onServiceConnected)
 
 		// Needed for pureBlack
 		val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK

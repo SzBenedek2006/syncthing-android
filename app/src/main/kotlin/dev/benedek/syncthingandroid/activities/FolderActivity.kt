@@ -20,7 +20,7 @@ import dev.benedek.syncthingandroid.viewmodel.FolderViewModel.Companion.EXTRA_FO
 import dev.benedek.syncthingandroid.viewmodel.FolderViewModel.Companion.EXTRA_IS_CREATE
 
 
-class FolderActivity : SyncthingActivity(), SyncthingActivity.OnServiceConnectedListener {
+class FolderActivity : SyncthingActivity() {
 
 	private val viewModel: FolderViewModel by viewModels()
 
@@ -44,7 +44,7 @@ class FolderActivity : SyncthingActivity(), SyncthingActivity.OnServiceConnected
 		)
 
 		// Register to get the Service connection callback
-		registerOnServiceConnectedListener(this)
+		registerOnServiceConnectedListener(::onServiceConnected)
 
 		setContent {
 			SyncthingandroidTheme(dynamicColor = ThemeControls.isMonetEnabled) {
@@ -101,7 +101,7 @@ class FolderActivity : SyncthingActivity(), SyncthingActivity.OnServiceConnected
 
 	}
 
-	override fun onServiceConnected() {
+	fun onServiceConnected() {
 		val service = service ?: return
 
 		viewModel.setService(
