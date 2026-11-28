@@ -93,7 +93,7 @@ class ShareActivity : StateDialogActivity() {
 		}
 
 
-	fun onServiceConnected() {
+	private fun onServiceConnected() {
 		service?.registerOnServiceStateChangeListener { currentState ->
 			if (currentState != SyncthingService.State.ACTIVE || api == null) return@registerOnServiceStateChangeListener
 

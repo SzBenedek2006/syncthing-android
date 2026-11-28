@@ -101,7 +101,7 @@ class FolderActivity : SyncthingActivity() {
 
 	}
 
-	fun onServiceConnected() {
+	private fun onServiceConnected() {
 		val service = service ?: return
 
 		viewModel.setService(

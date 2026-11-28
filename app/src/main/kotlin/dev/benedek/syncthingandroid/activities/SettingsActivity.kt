@@ -49,7 +49,8 @@ class SettingsActivity : SyncthingActivity() {
 				)
 			}
 		)
-		registerOnServiceConnectedListener(::onServiceConnected)
+		registerOnServiceConnectedListener { service?.let { viewModel.setService(it) } }
+
 
 
 
@@ -128,10 +129,6 @@ class SettingsActivity : SyncthingActivity() {
 		}
 	}
 
-
-	fun onServiceConnected() {
-		service?.let { viewModel.setService(it) }
-	}
 
 	companion object {
 		const val EXTRA_OPEN_SUB_PREF_SCREEN: String =
