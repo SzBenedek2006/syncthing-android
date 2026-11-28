@@ -6,8 +6,6 @@ import android.content.ServiceConnection
 import android.os.Bundle
 import android.os.IBinder
 import androidx.appcompat.widget.Toolbar
-import com.annimon.stream.Stream
-import com.annimon.stream.function.Consumer
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.service.RestApi
 import dev.benedek.syncthingandroid.service.SyncthingService

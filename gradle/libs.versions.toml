@@ -24,7 +24,6 @@ material = "1.14.0"
 gson = "2.15.0"
 jbcrypt = "0.4"
 guava = "33.8.0-android"
-annimon-stream = "1.2.2"
 zxing-embedded = "4.3.0"
 zxing-core = "3.5.4"
 core-splashscreen = "1.2.0"
@@ -61,7 +60,6 @@ gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 kotlinx-serialization-gson = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
 jbcrypt = { group = "org.mindrot", name = "jbcrypt", version.ref = "jbcrypt" }
 guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
-annimon-stream = { group = "com.annimon", name = "stream", version.ref = "annimon-stream" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
