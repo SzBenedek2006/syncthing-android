@@ -1,3 +1,2 @@
-Verzió 2.1.7.3:
-- 2 lehetséges összeomlás javítva.
-- Váltás a Volley-ról a Ktorra.
+Verzió 2.1.7.4:
+- Ez csak egy karbantartási frissítés, de hamarosan további változások érkeznek.
