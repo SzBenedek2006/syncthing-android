@@ -93,6 +93,7 @@ class DeviceViewModel : ViewModel() {
 		}
 
 		loadFolderList()
+		updateIsValidDevice()
 	}
 
 	fun loadExistingDevice(
