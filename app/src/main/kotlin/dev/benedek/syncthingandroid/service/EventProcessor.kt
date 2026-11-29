@@ -1,6 +1,7 @@
 package dev.benedek.syncthingandroid.service
 
 import android.Manifest
+import android.Manifest.permission.POST_NOTIFICATIONS
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -54,6 +55,10 @@ class EventProcessor(
 	}
 	val notificationHandler: NotificationHandler by lazy { NotificationHandler(context) }
 
+
+	private val notifiedDevices = mutableSetOf<String>()
+	private val notifiedFolders = mutableSetOf<String>()
+
 	override fun run() {
 		// Restore the last event id if the event processor may have been restarted.
 		if (lastEventId == 0L) {
@@ -80,7 +85,7 @@ class EventProcessor(
 	 * Performs the actual event handling.
 	 */
 	@Suppress("UNCHECKED_CAST")
-	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
+	@RequiresPermission(POST_NOTIFICATIONS)
 	override fun onEvent(event: Event?) {
 		if (event == null) return
 		val mapData = event.data as? Map<String, Any?>
@@ -183,6 +188,7 @@ class EventProcessor(
 		}
 	}
 
+	@RequiresPermission(POST_NOTIFICATIONS)
 	fun start() {
 		Log.d(TAG, "Starting event processor.")
 
@@ -193,6 +199,10 @@ class EventProcessor(
 			mainThreadHandler.removeCallbacks(this)
 			mainThreadHandler.postDelayed(this, EVENT_UPDATE_INTERVAL)
 		}
+
+		notifiedDevices.clear()
+		notifiedFolders.clear()
+		syncPendingRequests()
 	}
 
 	fun stop() {
@@ -242,6 +252,47 @@ class EventProcessor(
 
 		// Show notification.
 		notificationHandler.showConsentNotification(notificationId, title, piAccept, piIgnore)
+	}
+
+	@RequiresPermission(POST_NOTIFICATIONS)
+	private fun syncPendingRequests() {
+		api?.getPendingDevices { devices ->
+			devices ?: return@getPendingDevices
+			notifiedDevices.retainAll(devices.keys)
+			devices.forEach { (id, device) ->
+				if (notifiedDevices.add(id)) {
+					onPendingDevicesChanged(
+						mapOf(
+							"deviceID" to id,
+							"name" to device.name.orEmpty(),
+							"address" to device.address.orEmpty()
+						)
+					)
+				}
+			}
+		}
+
+		api?.getPendingFolders { folders ->
+			folders ?: return@getPendingFolders
+			val keys = folders.flatMap { (folderId, folder) ->
+				folder.offeredBy?.keys?.map { "$it/$folderId" }.orEmpty()
+			}.toSet()
+			notifiedFolders.retainAll(keys)
+			folders.forEach { (folderId, folder) ->
+				folder.offeredBy?.forEach { (deviceId, offered) ->
+					val key = "$deviceId/$folderId"
+					if (notifiedFolders.add(key)) {
+						onPendingFoldersChanged(
+							mapOf(
+								"deviceID" to deviceId,
+								"folderID" to folderId,
+								"folderLabel" to offered.label.orEmpty()
+							)
+						)
+					}
+				}
+			}
+		}
 	}
 
 	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)

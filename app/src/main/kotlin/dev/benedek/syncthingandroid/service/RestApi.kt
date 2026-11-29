@@ -8,6 +8,7 @@ import androidx.preference.PreferenceManager
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonParser
+import com.google.gson.reflect.TypeToken
 import dev.benedek.syncthingandroid.BuildConfig
 import dev.benedek.syncthingandroid.activities.FolderActivity
 import dev.benedek.syncthingandroid.activities.ShareActivity
@@ -18,6 +19,8 @@ import dev.benedek.syncthingandroid.http.dto.Config
 import dev.benedek.syncthingandroid.http.dto.Config.Gui
 import dev.benedek.syncthingandroid.http.dto.DbCompletion
 import dev.benedek.syncthingandroid.http.dto.DbStatus
+import dev.benedek.syncthingandroid.http.dto.PendingDevice
+import dev.benedek.syncthingandroid.http.dto.PendingFolder
 import dev.benedek.syncthingandroid.http.dto.SystemConnections
 import dev.benedek.syncthingandroid.http.dto.SystemStatus
 import dev.benedek.syncthingandroid.model.Completion
@@ -535,7 +538,8 @@ class RestApi(
 	fun getEvents(sinceId: Long, limit: Long, listener: OnReceiveEventListener) {
 		val params = mutableMapOf<String?, String?>(
 			"since" to sinceId.toString(),
-			"limit" to limit.toString()
+			"limit" to limit.toString(),
+			"timeout" to "0"
 		)
 		GetRequest(
 			context,
@@ -557,6 +561,45 @@ class RestApi(
 			listener.onDone(lastId)
 		}
 	}
+
+	fun getPendingDevices(listener: (Map<String, PendingDevice>?) -> Unit) {
+		GetRequest(
+			context,
+			url,
+			"/rest/cluster/pending/devices",
+			apiKey,
+			null
+		) { result ->
+			listener(
+				result?.let {
+					Gson().fromJson(
+						it,
+						object : TypeToken<Map<String, PendingDevice>>() {}.type
+					)
+				}
+			)
+		}
+	}
+
+	fun getPendingFolders(listener: (Map<String, PendingFolder>?) -> Unit) {
+		GetRequest(
+			context,
+			url,
+			"/rest/cluster/pending/folders",
+			apiKey,
+			null
+		) { result ->
+			listener(
+				result?.let {
+					Gson().fromJson(
+						it,
+						object : TypeToken<Map<String, PendingFolder>>() {}.type
+					)
+				}
+			)
+		}
+	}
+
 
 	/**
 	 * Normalizes a given device ID.
