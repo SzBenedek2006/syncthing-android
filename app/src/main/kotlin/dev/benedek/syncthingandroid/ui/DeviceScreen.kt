@@ -107,7 +107,7 @@ fun DeviceScreen(
 			if (viewModel.isCreateMode) stringResource(R.string.add_device)
 			else stringResource(R.string.edit_device),
 		topActions = {
-			if (viewModel.deviceNeedsToUpdate) {
+			if (viewModel.deviceNeedsToUpdate || viewModel.isCreateMode) {
 				IconButton(
 					onClick = { viewModel.onDone(context, onFinish) },
 					enabled = viewModel.isValidDevice
