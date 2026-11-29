@@ -30,5 +30,7 @@ class GetRequest(
 		const val URI_DEVICEID: String = "/rest/svc/deviceid"
 		const val URI_REPORT: String = "/rest/svc/report"
 		const val URI_EVENTS: String = "/rest/events"
+		const val URI_PENDING_DEVICES = "/rest/cluster/pending/devices"
+		const val URI_PENDING_FOLDERS = "/rest/cluster/pending/folders"
 	}
 }
