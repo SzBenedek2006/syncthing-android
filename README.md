@@ -51,7 +51,7 @@ The Docker file is not needed for building, and is out of date or non-functional
        ```
     4. Navigate inside `cmdline-tools/latest/bin`, then execute
        ```
-       yes | ./sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36" "extras;android;m2repository" "ndk;29.0.14206865"
+       yes | ./sdkmanager "platform-tools" "build-tools;37.0.0" "platforms;android-37" "extras;android;m2repository" "ndk;30.0.16248370"
        ```
        The required tools and NDK will be downloaded automatically.
 3. You also need a C compiler for the Go build process. This is not the one included in the NDK.
