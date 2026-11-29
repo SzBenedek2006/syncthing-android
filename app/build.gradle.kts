@@ -20,7 +20,6 @@ dependencies {
 	implementation(libs.gson)
 	implementation(libs.kotlinx.serialization.gson)
 	implementation(libs.jbcrypt)
-	implementation(libs.guava)
 	implementation(libs.ktor.client.core)
 	implementation(libs.ktor.client.android)
 
