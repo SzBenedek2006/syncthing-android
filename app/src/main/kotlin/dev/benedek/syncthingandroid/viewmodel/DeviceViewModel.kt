@@ -136,6 +136,7 @@ class DeviceViewModel : ViewModel() {
 			introducer = introducer,
 			paused = paused
 		)
+		deviceNeedsToUpdate = true
 	}
 
 	fun loadFolderList() {
@@ -260,7 +261,6 @@ class DeviceViewModel : ViewModel() {
 	fun updateIsValidDevice() {
 		// TODO: check other things
 		isValidDevice = !device.deviceID.isNullOrEmpty()
-
 	}
 
 	fun updateDeviceId(id: String) {
