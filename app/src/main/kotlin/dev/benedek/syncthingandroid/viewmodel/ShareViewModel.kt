@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.common.io.Files
 import dev.benedek.syncthingandroid.model.Folder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -63,7 +62,9 @@ class ShareViewModel : ViewModel() {
 						}
 						inputStream = contentResolver.openInputStream(entry.key)
 						if (inputStream != null)
-							Files.asByteSink(outFile).writeFrom(inputStream)
+							outFile.outputStream().use { outputStream ->
+								inputStream.copyTo(outputStream)
+							}
 						copied++
 					} catch (e: FileNotFoundException) {
 						Log.e(

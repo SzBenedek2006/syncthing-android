@@ -2,7 +2,6 @@ package dev.benedek.syncthingandroid.http
 
 import android.content.Context
 import android.graphics.Bitmap
-import com.google.common.base.Optional
 import java.net.URL
 
 class ImageGetRequest(
@@ -15,9 +14,7 @@ class ImageGetRequest(
 	onErrorListener: ((error: Throwable?) -> Unit)?
 ) : ApiRequest(context, url, path, apiKey) {
 	init {
-		val safeParams = Optional.fromNullable(params)
-			.or(mutableMapOf())
-		val uri = buildUri(safeParams)
+		val uri = buildUri(params ?: mutableMapOf())
 		makeImageRequest(uri!!, onSuccessListener, onErrorListener)
 	}
 

@@ -25,7 +25,6 @@ import androidx.activity.viewModels
 import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
-import com.google.common.io.Files
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.activities.FolderPickerActivity.Companion.createIntent
 import dev.benedek.syncthingandroid.databinding.ActivityShareBinding
@@ -394,7 +393,9 @@ class ShareActivity : StateDialogActivity() {
 						}
 						inputStream = contentResolver.openInputStream(entry.key)
 						if (inputStream != null)
-							Files.asByteSink(outFile).writeFrom(inputStream)
+							outFile.outputStream().use { outputStream ->
+								inputStream.copyTo(outputStream)
+							}
 						copied++
 					} catch (e: FileNotFoundException) {
 						Log.e(
