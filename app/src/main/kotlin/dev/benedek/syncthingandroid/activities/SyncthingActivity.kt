@@ -34,11 +34,10 @@ abstract class SyncthingActivity : ThemedAppCompatActivity(), ServiceConnection 
 	override fun onPostCreate(savedInstanceState: Bundle?) {
 		super.onPostCreate(savedInstanceState)
 
-		val toolbar = findViewById<Toolbar?>(R.id.toolbar)
-		if (toolbar == null) return
+		val toolbar = findViewById<Toolbar?>(R.id.toolbar) ?: return
 
 		setSupportActionBar(toolbar)
-		getSupportActionBar()!!.setDisplayHomeAsUpEnabled(true)
+		supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 	}
 
 	override fun onPause() {
