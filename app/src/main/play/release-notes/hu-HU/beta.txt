@@ -1,2 +1,5 @@
-Verzió 2.1.7.4:
-- Ez csak egy karbantartási frissítés, de hamarosan további változások érkeznek.
+Verzió 2.1.7.5:
+- Az új eszközkérelmek elfogadása javítva.
+- Javítva a hiba, amikor az eszköz- és mappa kérelmi értesítések nem jelentek meg.
+- Az előző oldal megjegyzése amikor az app a kezdőképernyő ikonnal lett megnyitva.
+

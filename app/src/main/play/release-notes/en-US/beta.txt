@@ -1,2 +1,5 @@
-Version 2.1.7.4:
-- This is just a maintenance update, but more changes are coming soon.
+Version 2.1.7.5:
+- Fix accepting new device requests.
+- Fix a bug where device and folder request notifications did not show up.
+- Remember the previous page when opening the app from the launcher.
+
