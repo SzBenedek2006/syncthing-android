@@ -1358,7 +1358,8 @@ fun WarningCard(
 fun ComposeBasicLineChart(
 	values: List<Number>,
 	modifier: Modifier = Modifier,
-	maxValue: Number = values.maxOf { it.toDouble() }
+	maxValue: Number = values.maxOf { it.toDouble() },
+	render: Boolean = false
 ) {
 	val modelProducer = remember { CartesianChartModelProducer() }
 	LaunchedEffect(values, maxValue) {
@@ -1367,7 +1368,9 @@ fun ComposeBasicLineChart(
 			lineSeries { series(values) }
 		}
 	}
-	ComposeBasicLineChart(modelProducer, maxValue, modifier)
+	if (render) {
+		ComposeBasicLineChart(modelProducer, maxValue, modifier)
+	}
 }
 
 @Composable
