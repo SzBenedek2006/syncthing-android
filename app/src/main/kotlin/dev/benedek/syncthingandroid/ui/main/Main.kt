@@ -89,7 +89,8 @@ import dev.benedek.syncthingandroid.service.SyncthingService
 import dev.benedek.syncthingandroid.ui.icons.ContentCopy
 import dev.benedek.syncthingandroid.ui.icons.Share
 import dev.benedek.syncthingandroid.ui.reusable.AppScaffold
-import dev.benedek.syncthingandroid.ui.reusable.CustomDialog
+import dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens
+import dev.benedek.syncthingandroid.ui.reusable.dialogs.CustomDialog
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 import dev.benedek.syncthingandroid.util.ThemeControls.isBlurEnabled
@@ -230,13 +231,13 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 								trailingIconContentColor = MaterialTheme.colorScheme.primary,
 								disabledContainerColor = Color.Transparent,
 								disabledLabelColor = MaterialTheme.colorScheme.onSurface
-									.copy(alpha = dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens.DisabledLabelTextOpacity),
+									.copy(alpha = AssistChipTokens.DisabledLabelTextOpacity),
 								disabledLeadingIconContentColor =
 									MaterialTheme.colorScheme.onSurface
-										.copy(alpha = dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens.DisabledIconOpacity),
+										.copy(alpha = AssistChipTokens.DisabledIconOpacity),
 								disabledTrailingIconContentColor =
 									MaterialTheme.colorScheme.onSurface
-										.copy(alpha = dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens.DisabledIconOpacity),
+										.copy(alpha = AssistChipTokens.DisabledIconOpacity),
 							),
 							border = null
 						)

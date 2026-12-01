@@ -15,11 +15,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.ui.LocalIsLandscape
 import dev.benedek.syncthingandroid.ui.reusable.AdaptiveSlideLayout
-import dev.benedek.syncthingandroid.ui.reusable.DenyButton
 import dev.benedek.syncthingandroid.ui.reusable.SlideDescription
 import dev.benedek.syncthingandroid.ui.reusable.SlideImage
 import dev.benedek.syncthingandroid.ui.reusable.SlideTitle
 import dev.benedek.syncthingandroid.ui.reusable.TextLayout
+import dev.benedek.syncthingandroid.ui.reusable.buttons.DenyButton
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 

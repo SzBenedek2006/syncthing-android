@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -53,7 +52,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -65,12 +63,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.activities.QRScannerActivity
 import dev.benedek.syncthingandroid.ui.reusable.AppScaffold
-import dev.benedek.syncthingandroid.ui.reusable.AppTextField
-import dev.benedek.syncthingandroid.ui.reusable.ComposeDialog
-import dev.benedek.syncthingandroid.ui.reusable.DeleteDialog
-import dev.benedek.syncthingandroid.ui.reusable.OptionTile
-import dev.benedek.syncthingandroid.ui.reusable.SingleSelectDialog
 import dev.benedek.syncthingandroid.ui.reusable.ThemedHorizontalDivider
+import dev.benedek.syncthingandroid.ui.reusable.dialogs.ComposeDialog
+import dev.benedek.syncthingandroid.ui.reusable.dialogs.DeleteDialog
+import dev.benedek.syncthingandroid.ui.reusable.dialogs.SingleSelectDialog
+import dev.benedek.syncthingandroid.ui.reusable.textfields.AppTextField
+import dev.benedek.syncthingandroid.ui.reusable.tiles.OptionTile
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.Compression
 import dev.benedek.syncthingandroid.util.ThemeControls

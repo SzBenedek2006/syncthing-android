@@ -44,8 +44,8 @@ import dev.benedek.syncthingandroid.activities.SettingsActivity.Companion.PREF_C
 import dev.benedek.syncthingandroid.activities.SettingsActivity.Companion.PREF_CATEGORY_SYNCTHING_OPTIONS
 import dev.benedek.syncthingandroid.activities.SettingsActivity.Companion.PREF_CATEGORY_THEME
 import dev.benedek.syncthingandroid.activities.SettingsActivity.Companion.PREF_SETTINGS
-import dev.benedek.syncthingandroid.ui.reusable.OptionTile
 import dev.benedek.syncthingandroid.ui.reusable.preventClicksWhenExiting
+import dev.benedek.syncthingandroid.ui.reusable.tiles.OptionTile
 import dev.benedek.syncthingandroid.ui.settings.categories.About
 import dev.benedek.syncthingandroid.ui.settings.categories.Backup
 import dev.benedek.syncthingandroid.ui.settings.categories.Behaviour
