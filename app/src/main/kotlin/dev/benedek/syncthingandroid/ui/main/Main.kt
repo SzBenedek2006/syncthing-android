@@ -165,6 +165,112 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 		label = "DialogBlurAnimation"
 	)
 
+	@Composable
+	fun SortMenu() {
+		val contentColor = MaterialTheme.colorScheme.onSurface
+		val isFolderPage = pagerState.currentPage == 0
+
+		/**
+		 * Size according to https://m3.material.io/components/chips/specs
+		 */
+		val iconSize = 18.dp
+		val scaleY =
+			if (if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending) -1f else 1f
+
+		val currentSortedByResId =
+			if (isFolderPage) viewModel.foldersSortedBy.resId
+			else viewModel.devicesSortedBy.resId
+
+		var expanded by remember { mutableStateOf(false) }
+
+		Box(Modifier.wrapContentSize(Alignment.TopStart).padding(end = 16.dp)) {
+			AssistChip(
+				onClick = { expanded = !expanded },
+				label = { Text(stringResource(currentSortedByResId)) },
+				leadingIcon = {
+					Icon(
+						Icons.AutoMirrored.Outlined.Sort,
+						null,
+						Modifier
+							.size(iconSize)
+							.scale(1f, scaleY),
+						tint = contentColor
+					)
+				},
+				colors = ChipColors(
+					containerColor = MaterialTheme.colorScheme.primaryContainer.copy(
+						alpha = 1 / 3f
+					),
+					labelColor = MaterialTheme.colorScheme.onSurface,
+					leadingIconContentColor = MaterialTheme.colorScheme.primary,
+					trailingIconContentColor = MaterialTheme.colorScheme.primary,
+					disabledContainerColor = Color.Transparent,
+					disabledLabelColor = MaterialTheme.colorScheme.onSurface
+						.copy(alpha = AssistChipTokens.DisabledLabelTextOpacity),
+					disabledLeadingIconContentColor =
+						MaterialTheme.colorScheme.onSurface
+							.copy(alpha = AssistChipTokens.DisabledIconOpacity),
+					disabledTrailingIconContentColor =
+						MaterialTheme.colorScheme.onSurface
+							.copy(alpha = AssistChipTokens.DisabledIconOpacity),
+				),
+				border = null
+			)
+			DropdownMenu(
+				expanded = expanded,
+				onDismissRequest = { expanded = false }
+			) {
+				val isAscending =
+					if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending
+				val toggleAscending = {
+					if (isFolderPage) viewModel.folderAscending =
+						!viewModel.folderAscending
+					else viewModel.deviceAscending = !viewModel.deviceAscending
+				}
+				val sortEntries: List<Sort> =
+					if (isFolderPage) FolderSort.entries
+					else DeviceSort.entries
+
+				val setSortedBy: (Sort) -> Unit = { sort ->
+					if (isFolderPage) viewModel.foldersSortedBy = sort as FolderSort
+					else viewModel.devicesSortedBy = sort as DeviceSort
+				}
+				val sortedBy: Sort =
+					if (isFolderPage) viewModel.foldersSortedBy else viewModel.devicesSortedBy
+
+				for (sort in sortEntries)
+					DropdownMenuItem(
+						text = { Text(stringResource(sort.resId)) },
+						onClick = {
+							setSortedBy(sort)
+							expanded = false
+						},
+						trailingIcon = {
+							RadioButton(
+								selected = sort == sortedBy,
+								onClick = null
+							)
+						}
+					)
+
+				HorizontalDivider()
+				DropdownMenuItem(
+					trailingIcon = {
+						Checkbox(
+							checked = isAscending,
+							onCheckedChange = null
+						)
+					},
+					text = { Text("Ascending") },
+					onClick = {
+						toggleAscending()
+						expanded = false
+					}
+				)
+			}
+		}
+	}
+
 
 
 	ModalNavigationDrawer(
@@ -192,108 +298,7 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 					}
 				},
 				topActions = {
-					val contentColor = MaterialTheme.colorScheme.onSurface
-					val isFolderPage = pagerState.currentPage == 0
-
-					/**
-					 * Size according to https://m3.material.io/components/chips/specs
-					 */
-					val iconSize = 18.dp
-					val scaleY =
-						if (if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending) -1f else 1f
-
-					val currentSortedByResId =
-						if (isFolderPage) viewModel.foldersSortedBy.resId
-						else viewModel.devicesSortedBy.resId
-
-					var expanded by remember { mutableStateOf(false) }
-
-					Box(Modifier.wrapContentSize(Alignment.TopStart).padding(end = 16.dp)) {
-						AssistChip(
-							onClick = { expanded = !expanded },
-							label = { Text(stringResource(currentSortedByResId)) },
-							leadingIcon = {
-								Icon(
-									Icons.AutoMirrored.Outlined.Sort,
-									null,
-									Modifier
-										.size(iconSize)
-										.scale(1f, scaleY),
-									tint = contentColor
-								)
-							},
-							colors = ChipColors(
-								containerColor = MaterialTheme.colorScheme.primaryContainer.copy(
-									alpha = 1 / 3f
-								),
-								labelColor = MaterialTheme.colorScheme.onSurface,
-								leadingIconContentColor = MaterialTheme.colorScheme.primary,
-								trailingIconContentColor = MaterialTheme.colorScheme.primary,
-								disabledContainerColor = Color.Transparent,
-								disabledLabelColor = MaterialTheme.colorScheme.onSurface
-									.copy(alpha = AssistChipTokens.DisabledLabelTextOpacity),
-								disabledLeadingIconContentColor =
-									MaterialTheme.colorScheme.onSurface
-										.copy(alpha = AssistChipTokens.DisabledIconOpacity),
-								disabledTrailingIconContentColor =
-									MaterialTheme.colorScheme.onSurface
-										.copy(alpha = AssistChipTokens.DisabledIconOpacity),
-							),
-							border = null
-						)
-						DropdownMenu(
-							expanded = expanded,
-							onDismissRequest = { expanded = false }
-						) {
-							val isAscending =
-								if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending
-							val toggleAscending = {
-								if (isFolderPage) viewModel.folderAscending =
-									!viewModel.folderAscending
-								else viewModel.deviceAscending = !viewModel.deviceAscending
-							}
-							val sortEntries: List<Sort> =
-								if (isFolderPage) FolderSort.entries
-								else DeviceSort.entries
-
-							val setSortedBy: (Sort) -> Unit = { sort ->
-								if (isFolderPage) viewModel.foldersSortedBy = sort as FolderSort
-								else viewModel.devicesSortedBy = sort as DeviceSort
-							}
-							val sortedBy: Sort =
-								if (isFolderPage) viewModel.foldersSortedBy else viewModel.devicesSortedBy
-
-							for (sort in sortEntries)
-								DropdownMenuItem(
-									text = { Text(stringResource(sort.resId)) },
-									onClick = {
-										setSortedBy(sort)
-										expanded = false
-									},
-									trailingIcon = {
-										RadioButton(
-											selected = sort == sortedBy,
-											onClick = null
-										)
-									}
-								)
-
-							HorizontalDivider()
-							DropdownMenuItem(
-								trailingIcon = {
-									Checkbox(
-										checked = isAscending,
-										onCheckedChange = null
-									)
-								},
-								text = { Text("Ascending") },
-								onClick = {
-									toggleAscending()
-									expanded = false
-								}
-							)
-						}
-					}
+					SortMenu()
 				},
 				floatingActionButton = {
 					FloatingActionButton({
