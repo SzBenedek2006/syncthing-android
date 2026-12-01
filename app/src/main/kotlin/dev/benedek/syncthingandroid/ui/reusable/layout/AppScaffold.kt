@@ -35,8 +35,7 @@ import dev.benedek.syncthingandroid.util.ThemeControls
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppScaffold(
-	modifier: Modifier = Modifier.Companion,
-	//topBar: @Composable () -> Unit = {},
+	modifier: Modifier = Modifier,
 	topAppBarTitle: String = "",
 	bottomBar: @Composable () -> Unit = {},
 	snackbarHost: @Composable () -> Unit = {},
@@ -53,12 +52,10 @@ fun AppScaffold(
 ) {
 	val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
-	Scaffold(
-		modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-
-		// Bars
-		{
-			Column {
+	AppScaffold(
+		modifier = modifier,
+		topBar = {
+			Column() {
 				TopAppBar(
 					title = { Text(topAppBarTitle) },
 					navigationIcon = {
@@ -85,6 +82,39 @@ fun AppScaffold(
 				ThemedHorizontalDivider()
 			}
 		},
+		bottomBar = bottomBar,
+		snackbarHost = snackbarHost,
+		floatingActionButton = floatingActionButton,
+		floatingActionButtonPosition = floatingActionButtonPosition,
+		containerColor = containerColor,
+		contentColor = contentColor,
+		contentWindowInsets = contentWindowInsets,
+		content = content
+	)
+}
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppScaffold(
+	modifier: Modifier = Modifier,
+	topBar: @Composable () -> Unit = {},
+	bottomBar: @Composable () -> Unit = {},
+	snackbarHost: @Composable () -> Unit = {},
+	floatingActionButton: @Composable () -> Unit = {},
+	floatingActionButtonPosition: FabPosition = FabPosition.End,
+	containerColor: Color = MaterialTheme.colorScheme.background,
+	contentColor: Color = contentColorFor(containerColor),
+	contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
+	content: @Composable (PaddingValues) -> Unit,
+) {
+	val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+
+	Scaffold(
+		modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+
+		// Bars
+		{ topBar() },
 		bottomBar,
 		snackbarHost,
 		floatingActionButton,
