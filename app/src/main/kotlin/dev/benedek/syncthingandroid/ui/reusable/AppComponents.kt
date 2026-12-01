@@ -71,11 +71,15 @@ fun AppDropDownMenu(
 	}
 }
 
+data class NotificationAction(
+	val title: String,
+	val onClick: () -> Unit,
+)
 
 data class Notification(
 	val title: String,
 	val description: String,
-	val actions: List<() -> Unit>
+	val actions: List<NotificationAction>
 )
 
 
