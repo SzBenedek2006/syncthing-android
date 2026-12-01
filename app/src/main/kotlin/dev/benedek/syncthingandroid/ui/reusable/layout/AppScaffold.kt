@@ -114,7 +114,7 @@ fun AppScaffold(
 		modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
 
 		// Bars
-		{ topBar() },
+		topBar,
 		bottomBar,
 		snackbarHost,
 		floatingActionButton,
@@ -135,11 +135,11 @@ fun AppScaffold(
 fun AppScaffoldPreview() {
 	SyncthingandroidTheme(ThemeControls.PREVIEW_DARK_THEME, ThemeControls.isMonetEnabled) {
 		AppScaffold(
-			Modifier.Companion,
-			"Preview",
-			{},
-			{},
-			{},
+			modifier = Modifier,
+			topAppBarTitle = "Preview",
+			bottomBar = {},
+			snackbarHost = {},
+			floatingActionButton = {},
 			topNavigationOnClick = {},
 			topNavigationActive = true,
 			topNavigationIcon = Icons.AutoMirrored.Outlined.ArrowBack,
