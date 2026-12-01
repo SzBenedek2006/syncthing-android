@@ -108,6 +108,7 @@ configure<ApplicationExtension> {
 			)
 		}
 		getByName("release") {
+			isProfileable = true
 			isMinifyEnabled = true
 			isShrinkResources = true
 			proguardFiles(
