@@ -57,7 +57,7 @@ import dev.benedek.syncthingandroid.activities.WebGuiActivity
 import dev.benedek.syncthingandroid.ui.icons.Autorenew
 import dev.benedek.syncthingandroid.ui.icons.QrCode
 import dev.benedek.syncthingandroid.ui.icons.SyncthingForAndroidNew
-import dev.benedek.syncthingandroid.ui.reusable.ThemedHorizontalDivider
+import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.reusable.charts.ComposeBasicLineChart
 import dev.benedek.syncthingandroid.ui.reusable.tiles.OptionTile
 import dev.benedek.syncthingandroid.ui.reusable.tiles.StatTile

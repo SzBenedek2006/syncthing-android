@@ -50,7 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.benedek.syncthingandroid.ui.reusable.ThemedHorizontalDivider
+import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 import kotlinx.coroutines.delay

@@ -92,8 +92,8 @@ import dev.benedek.syncthingandroid.ui.icons.FolderManaged
 import dev.benedek.syncthingandroid.ui.icons.LabelOutline
 import dev.benedek.syncthingandroid.ui.icons.SyncEye
 import dev.benedek.syncthingandroid.ui.reusable.AppDropDownMenu
-import dev.benedek.syncthingandroid.ui.reusable.AppScaffold
-import dev.benedek.syncthingandroid.ui.reusable.ThemedHorizontalDivider
+import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
+import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.reusable.cards.WarningCard
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.ComposeDialog
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.CustomDialog

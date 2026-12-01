@@ -88,7 +88,7 @@ import dev.benedek.syncthingandroid.model.Sort
 import dev.benedek.syncthingandroid.service.SyncthingService
 import dev.benedek.syncthingandroid.ui.icons.ContentCopy
 import dev.benedek.syncthingandroid.ui.icons.Share
-import dev.benedek.syncthingandroid.ui.reusable.AppScaffold
+import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
 import dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.CustomDialog
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme

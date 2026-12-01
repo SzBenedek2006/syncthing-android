@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.model.Folder
-import dev.benedek.syncthingandroid.ui.reusable.AppScaffold
+import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.ComposeDialog
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
