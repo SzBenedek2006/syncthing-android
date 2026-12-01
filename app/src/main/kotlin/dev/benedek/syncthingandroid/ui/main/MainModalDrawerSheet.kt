@@ -88,6 +88,9 @@ fun MainModalDrawerSheet(
 	val blue = MaterialTheme.extendedColorScheme.blue.color
 	val yellow = MaterialTheme.extendedColorScheme.yellow.color
 
+	val state = drawerState()
+	val isVisible = state.isOpen || state.targetValue == DrawerValue.Open
+
 
 	LaunchedEffect(containerWidth) {
 		actualDrawerWidth = if (containerWidth.dp * 0.8f < drawerWidth) {
@@ -185,7 +188,8 @@ fun MainModalDrawerSheet(
 							.let { if (it.size < 2) listOf(0L, 0L) else it }
 							.toList(),
 						maxValue = viewModel.announceTotal,
-						modifier = Modifier.height(tileHeight)
+						modifier = Modifier.height(tileHeight),
+						render = isVisible
 					)
 				}
 			)
@@ -207,7 +211,8 @@ fun MainModalDrawerSheet(
 							.let { if (it.size < 2) listOf(0L, 0L) else it },
 						modifier = Modifier
 							.weight(0.3f)
-							.height(tileHeight)
+							.height(tileHeight),
+						render = isVisible
 					)
 				}
 			)
@@ -233,7 +238,8 @@ fun MainModalDrawerSheet(
 							.let { if (it.size < 2) listOf(0L, 0L) else it },
 						modifier = Modifier
 							.weight(0.3f)
-							.height(tileHeight)
+							.height(tileHeight),
+						render = isVisible
 					)
 				}
 			)
@@ -259,7 +265,8 @@ fun MainModalDrawerSheet(
 							.let { if (it.size < 2) listOf(0L, 0L) else it },
 						modifier = Modifier
 							.weight(0.3f)
-							.height(tileHeight)
+							.height(tileHeight),
+						render = isVisible
 					)
 				}
 			)
