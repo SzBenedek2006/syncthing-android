@@ -51,8 +51,7 @@ fun WarningCard(
 	val errorColor = Color(0xFFC83D2A)
 	val warningColor = if (darkMode) {
 		Color(0xFFefcd2f)
-	}
-	else {
+	} else {
 		Color(0xFFefcd2f)
 	}
 
@@ -73,7 +72,9 @@ fun WarningCard(
 			)
 		) {
 			Surface(
-				modifier = Modifier.clip(MaterialTheme.shapes.extraLarge).fillMaxWidth(),
+				modifier = Modifier
+					.clip(MaterialTheme.shapes.extraLarge)
+					.fillMaxWidth(),
 				color = cardColor.copy(if (darkMode) darkFactor else whiteFactor),
 				contentColor = if (darkMode) {
 					if (isError) Color(0xFFD0282F) else cardColor
@@ -87,8 +88,12 @@ fun WarningCard(
 						fontWeight = FontWeight.Bold,
 						style = MaterialTheme.typography.titleMedium
 					)
-					Spacer(Modifier.fillMaxWidth().height(8.dp))
-					ThemedHorizontalDivider(Modifier.fillMaxWidth().padding(bottom = 8.dp))
+					Spacer(Modifier
+						.fillMaxWidth()
+						.height(8.dp))
+					ThemedHorizontalDivider(Modifier
+						.fillMaxWidth()
+						.padding(bottom = 8.dp))
 					Text(description, style = descriptionStyle)
 					Row(Modifier.fillMaxWidth(), Arrangement.End) {
 						options?.invoke()
@@ -131,7 +136,9 @@ fun WarningCardPreview() {
 		Surface() {
 			WarningCard(
 				"MAO",
-				Modifier.fillMaxWidth().padding(16.dp),
+				Modifier
+					.fillMaxWidth()
+					.padding(16.dp),
 				true,
 				{ Button({}) { Text("Mao") } },
 				null,

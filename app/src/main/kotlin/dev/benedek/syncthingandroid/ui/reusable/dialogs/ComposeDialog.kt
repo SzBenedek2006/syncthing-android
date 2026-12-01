@@ -372,7 +372,7 @@ fun ComposeDialogPreview() {
 					onCancel = {},
 					modifier = Modifier.Companion,
 					onDismiss = {},
-					//title = stringResource(R.string.dialog_discard_changes),
+					// title = stringResource(R.string.dialog_discard_changes),
 					title = "Discard unsaved changes?",
 					description = "You have modified settings. Are you sure you want to discard your changes and go back?",
 					content = null,

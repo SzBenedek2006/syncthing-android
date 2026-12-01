@@ -81,7 +81,7 @@ private fun ComposeBasicLineChart(
 						)
 					)
 				),
-				startAxis = null, //VerticalAxis.rememberStart(guideline = null, tick = null, line = null, itemPlacer = VerticalAxis.ItemPlacer.count({ 3 })),
+				startAxis = null, // VerticalAxis.rememberStart(guideline = null, tick = null, line = null, itemPlacer = VerticalAxis.ItemPlacer.count({ 3 })),
 				bottomAxis = null,
 			),
 		modelProducer = modelProducer,
