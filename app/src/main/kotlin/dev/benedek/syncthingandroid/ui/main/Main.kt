@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Devices
@@ -38,6 +39,7 @@ import androidx.compose.material3.ChipColors
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -49,6 +51,8 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -91,6 +95,7 @@ import dev.benedek.syncthingandroid.ui.icons.Share
 import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
 import dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.CustomDialog
+import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 import dev.benedek.syncthingandroid.util.ThemeControls.isBlurEnabled
@@ -101,6 +106,7 @@ import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.abs
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 	val context = LocalContext.current
@@ -288,17 +294,39 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 				.fillMaxSize()
 				.blur(max(drawerBlurAmount, dialogBlurAmount.dp))
 		) {
+			val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 			AppScaffold(
 				Modifier,
-				stringResource(R.string.app_name),
-				topNavigationIcon = Icons.Outlined.Menu,
-				topNavigationOnClick = {
-					scope.launch {
-						drawerState.apply { if (isClosed) open() else close() }
+				topBar = {
+					Column() {
+						TopAppBar(
+							title = { Text(stringResource(R.string.app_name)) },
+							navigationIcon = {
+								IconButton(
+									onClick = {
+										scope.launch {
+											drawerState.apply { if (isClosed) open() else close() }
+										}
+									},
+								) {
+									Icon(
+										Icons.Outlined.Menu,
+										stringResource(R.string.menu)
+									)
+								}
+							},
+							actions = {
+								SortMenu()
+							},
+							colors = TopAppBarDefaults.topAppBarColors(
+								containerColor = MaterialTheme.colorScheme.background,
+								titleContentColor = MaterialTheme.colorScheme.onBackground,
+								scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+							),
+							scrollBehavior = scrollBehavior
+						)
+						ThemedHorizontalDivider()
 					}
-				},
-				topActions = {
-					SortMenu()
 				},
 				floatingActionButton = {
 					FloatingActionButton({
