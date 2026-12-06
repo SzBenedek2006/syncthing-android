@@ -10,20 +10,28 @@ import android.widget.Toast
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.ReportDrawn
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -36,6 +44,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ChipColors
+import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -44,6 +53,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationBar
@@ -53,8 +63,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -65,10 +77,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.ClipEntry
@@ -94,6 +108,7 @@ import dev.benedek.syncthingandroid.ui.icons.ContentCopy
 import dev.benedek.syncthingandroid.ui.icons.Share
 import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
 import dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens
+import dev.benedek.syncthingandroid.ui.reusable.cards.NotificationContainer
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.CustomDialog
 import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
@@ -171,111 +186,7 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 		label = "DialogBlurAnimation"
 	)
 
-	@Composable
-	fun SortMenu() {
-		val contentColor = MaterialTheme.colorScheme.onSurface
-		val isFolderPage = pagerState.currentPage == 0
 
-		/**
-		 * Size according to https://m3.material.io/components/chips/specs
-		 */
-		val iconSize = 18.dp
-		val scaleY =
-			if (if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending) -1f else 1f
-
-		val currentSortedByResId =
-			if (isFolderPage) viewModel.foldersSortedBy.resId
-			else viewModel.devicesSortedBy.resId
-
-		var expanded by remember { mutableStateOf(false) }
-
-		Box(Modifier.wrapContentSize(Alignment.TopStart).padding(end = 16.dp)) {
-			AssistChip(
-				onClick = { expanded = !expanded },
-				label = { Text(stringResource(currentSortedByResId)) },
-				leadingIcon = {
-					Icon(
-						Icons.AutoMirrored.Outlined.Sort,
-						null,
-						Modifier
-							.size(iconSize)
-							.scale(1f, scaleY),
-						tint = contentColor
-					)
-				},
-				colors = ChipColors(
-					containerColor = MaterialTheme.colorScheme.primaryContainer.copy(
-						alpha = 1 / 3f
-					),
-					labelColor = MaterialTheme.colorScheme.onSurface,
-					leadingIconContentColor = MaterialTheme.colorScheme.primary,
-					trailingIconContentColor = MaterialTheme.colorScheme.primary,
-					disabledContainerColor = Color.Transparent,
-					disabledLabelColor = MaterialTheme.colorScheme.onSurface
-						.copy(alpha = AssistChipTokens.DisabledLabelTextOpacity),
-					disabledLeadingIconContentColor =
-						MaterialTheme.colorScheme.onSurface
-							.copy(alpha = AssistChipTokens.DisabledIconOpacity),
-					disabledTrailingIconContentColor =
-						MaterialTheme.colorScheme.onSurface
-							.copy(alpha = AssistChipTokens.DisabledIconOpacity),
-				),
-				border = null
-			)
-			DropdownMenu(
-				expanded = expanded,
-				onDismissRequest = { expanded = false }
-			) {
-				val isAscending =
-					if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending
-				val toggleAscending = {
-					if (isFolderPage) viewModel.folderAscending =
-						!viewModel.folderAscending
-					else viewModel.deviceAscending = !viewModel.deviceAscending
-				}
-				val sortEntries: List<Sort> =
-					if (isFolderPage) FolderSort.entries
-					else DeviceSort.entries
-
-				val setSortedBy: (Sort) -> Unit = { sort ->
-					if (isFolderPage) viewModel.foldersSortedBy = sort as FolderSort
-					else viewModel.devicesSortedBy = sort as DeviceSort
-				}
-				val sortedBy: Sort =
-					if (isFolderPage) viewModel.foldersSortedBy else viewModel.devicesSortedBy
-
-				for (sort in sortEntries)
-					DropdownMenuItem(
-						text = { Text(stringResource(sort.resId)) },
-						onClick = {
-							setSortedBy(sort)
-							expanded = false
-						},
-						trailingIcon = {
-							RadioButton(
-								selected = sort == sortedBy,
-								onClick = null
-							)
-						}
-					)
-
-				HorizontalDivider()
-				DropdownMenuItem(
-					trailingIcon = {
-						Checkbox(
-							checked = isAscending,
-							onCheckedChange = null
-						)
-					},
-					text = { Text("Ascending") },
-					onClick = {
-						toggleAscending()
-						expanded = false
-					}
-				)
-			}
-		}
-	}
 
 
 
@@ -296,38 +207,8 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 		) {
 			val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 			AppScaffold(
-				Modifier,
-				topBar = {
-					Column() {
-						TopAppBar(
-							title = { Text(stringResource(R.string.app_name)) },
-							navigationIcon = {
-								IconButton(
-									onClick = {
-										scope.launch {
-											drawerState.apply { if (isClosed) open() else close() }
-										}
-									},
-								) {
-									Icon(
-										Icons.Outlined.Menu,
-										stringResource(R.string.menu)
-									)
-								}
-							},
-							actions = {
-								SortMenu()
-							},
-							colors = TopAppBarDefaults.topAppBarColors(
-								containerColor = MaterialTheme.colorScheme.background,
-								titleContentColor = MaterialTheme.colorScheme.onBackground,
-								scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
-							),
-							scrollBehavior = scrollBehavior
-						)
-						ThemedHorizontalDivider()
-					}
-				},
+				Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+				topBar = { MyTopAppBar(viewModel, scrollBehavior, drawerState, pagerState) },
 				floatingActionButton = {
 					FloatingActionButton({
 						when (pagerState.currentPage) {
@@ -459,6 +340,186 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 	}
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MyTopAppBar(
+	viewModel: MainViewModel,
+	scrollBehavior: TopAppBarScrollBehavior,
+	drawerState: DrawerState,
+	pagerState: PagerState
+) {
+	val scope = rememberCoroutineScope()
+
+	val barColors = TopAppBarDefaults.topAppBarColors(
+		containerColor = MaterialTheme.colorScheme.background,
+		titleContentColor = MaterialTheme.colorScheme.onBackground,
+		scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+	)
+
+	val isScrolled by remember(scrollBehavior) {
+		derivedStateOf { scrollBehavior.state.overlappedFraction > 0.01f }
+	}
+
+	val containerColor = animateColorAsState(
+		targetValue = if (isScrolled) barColors.scrolledContainerColor else barColors.containerColor,
+		//animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+		label = "TopBarContainerColor",
+	)
+
+	Column(
+		modifier = Modifier
+			.fillMaxWidth()
+			.drawBehind{ drawRect(containerColor.value) } // Maybe can add blur this way
+			.pointerInput(Unit) {}
+	) {
+		TopAppBar(
+			title = { Text(stringResource(R.string.app_name)) },
+			navigationIcon = {
+				IconButton(
+					onClick = {
+						scope.launch {
+							drawerState.apply { if (isClosed) open() else close() }
+						}
+					},
+				) {
+					Icon(
+						Icons.Outlined.Menu,
+						stringResource(R.string.menu)
+					)
+				}
+			},
+			actions = {
+				SortMenu(viewModel, pagerState)
+			},
+			colors = barColors.copy(
+				containerColor = Color.Transparent,
+				scrolledContainerColor = Color.Transparent
+			),
+			scrollBehavior = scrollBehavior
+		)
+		ThemedHorizontalDivider()
+
+		CompositionLocalProvider(LocalContentColor provides barColors.titleContentColor) {
+			Box(
+				modifier = Modifier
+					.fillMaxWidth()
+					// Match horizontal cutouts/insets without re-applying the top status bar inset
+					.windowInsetsPadding(
+						TopAppBarDefaults.windowInsets.only(WindowInsetsSides.Horizontal)
+					)
+			) {
+				NotificationContainer(listOf(), Modifier.fillMaxWidth())
+			}
+		}
+
+	}
+}
+
+@Composable
+fun SortMenu(viewModel: MainViewModel, pagerState: PagerState) {
+	val contentColor = MaterialTheme.colorScheme.onSurface
+	val isFolderPage = pagerState.currentPage == 0
+
+	/**
+	 * Size according to https://m3.material.io/components/chips/specs
+	 */
+	val iconSize = 18.dp
+	val scaleY =
+		if (if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending) -1f else 1f
+
+	val currentSortedByResId =
+		if (isFolderPage) viewModel.foldersSortedBy.resId
+		else viewModel.devicesSortedBy.resId
+
+	var expanded by remember { mutableStateOf(false) }
+
+	Box(Modifier.wrapContentSize(Alignment.TopStart).padding(end = 16.dp)) {
+		AssistChip(
+			onClick = { expanded = !expanded },
+			label = { Text(stringResource(currentSortedByResId)) },
+			leadingIcon = {
+				Icon(
+					Icons.AutoMirrored.Outlined.Sort,
+					null,
+					Modifier
+						.size(iconSize)
+						.scale(1f, scaleY),
+					tint = contentColor
+				)
+			},
+			colors = ChipColors(
+				containerColor = MaterialTheme.colorScheme.primaryContainer.copy(
+					alpha = 1 / 3f
+				),
+				labelColor = MaterialTheme.colorScheme.onSurface,
+				leadingIconContentColor = MaterialTheme.colorScheme.primary,
+				trailingIconContentColor = MaterialTheme.colorScheme.primary,
+				disabledContainerColor = Color.Transparent,
+				disabledLabelColor = MaterialTheme.colorScheme.onSurface
+					.copy(alpha = AssistChipTokens.DisabledLabelTextOpacity),
+				disabledLeadingIconContentColor =
+					MaterialTheme.colorScheme.onSurface
+						.copy(alpha = AssistChipTokens.DisabledIconOpacity),
+				disabledTrailingIconContentColor =
+					MaterialTheme.colorScheme.onSurface
+						.copy(alpha = AssistChipTokens.DisabledIconOpacity),
+			),
+			border = null
+		)
+		DropdownMenu(
+			expanded = expanded,
+			onDismissRequest = { expanded = false }
+		) {
+			val isAscending =
+				if (isFolderPage) viewModel.folderAscending else viewModel.deviceAscending
+			val toggleAscending = {
+				if (isFolderPage) viewModel.folderAscending =
+					!viewModel.folderAscending
+				else viewModel.deviceAscending = !viewModel.deviceAscending
+			}
+			val sortEntries: List<Sort> =
+				if (isFolderPage) FolderSort.entries
+				else DeviceSort.entries
+
+			val setSortedBy: (Sort) -> Unit = { sort ->
+				if (isFolderPage) viewModel.foldersSortedBy = sort as FolderSort
+				else viewModel.devicesSortedBy = sort as DeviceSort
+			}
+			val sortedBy: Sort =
+				if (isFolderPage) viewModel.foldersSortedBy else viewModel.devicesSortedBy
+
+			for (sort in sortEntries)
+				DropdownMenuItem(
+					text = { Text(stringResource(sort.resId)) },
+					onClick = {
+						setSortedBy(sort)
+						expanded = false
+					},
+					trailingIcon = {
+						RadioButton(
+							selected = sort == sortedBy,
+							onClick = null
+						)
+					}
+				)
+
+			HorizontalDivider()
+			DropdownMenuItem(
+				trailingIcon = {
+					Checkbox(
+						checked = isAscending,
+						onCheckedChange = null
+					)
+				},
+				text = { Text("Ascending") },
+				onClick = {
+					toggleAscending()
+					expanded = false
+				}
+			)
+		}
+	}
+}
 
 // DIALOGS
 
