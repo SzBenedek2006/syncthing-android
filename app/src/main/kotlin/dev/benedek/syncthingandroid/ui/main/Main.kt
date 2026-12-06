@@ -44,6 +44,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ChipColors
+import androidx.compose.material3.DrawerDefaults
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
@@ -91,6 +92,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.tooling.preview.AndroidUiModes.UI_MODE_NIGHT_YES
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
@@ -208,7 +210,13 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 			val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 			AppScaffold(
 				Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-				topBar = { MyTopAppBar(viewModel, scrollBehavior, drawerState, pagerState) },
+				topBar = {
+					MyTopAppBar(viewModel, scrollBehavior, {pagerState.currentPage}) {
+						scope.launch {
+							drawerState.apply { if (isClosed) open() else close() }
+						}
+					}
+				},
 				floatingActionButton = {
 					FloatingActionButton({
 						when (pagerState.currentPage) {
@@ -345,8 +353,8 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 private fun MyTopAppBar(
 	viewModel: MainViewModel,
 	scrollBehavior: TopAppBarScrollBehavior,
-	drawerState: DrawerState,
-	pagerState: PagerState
+	currentPage: () -> Int,
+	onMenuClick: () -> Unit
 ) {
 	val scope = rememberCoroutineScope()
 
@@ -376,11 +384,7 @@ private fun MyTopAppBar(
 			title = { Text(stringResource(R.string.app_name)) },
 			navigationIcon = {
 				IconButton(
-					onClick = {
-						scope.launch {
-							drawerState.apply { if (isClosed) open() else close() }
-						}
-					},
+					onClick = onMenuClick,
 				) {
 					Icon(
 						Icons.Outlined.Menu,
@@ -389,7 +393,7 @@ private fun MyTopAppBar(
 				}
 			},
 			actions = {
-				SortMenu(viewModel, pagerState)
+				SortMenu(viewModel, currentPage())
 			},
 			colors = barColors.copy(
 				containerColor = Color.Transparent,
@@ -416,9 +420,9 @@ private fun MyTopAppBar(
 }
 
 @Composable
-fun SortMenu(viewModel: MainViewModel, pagerState: PagerState) {
+fun SortMenu(viewModel: MainViewModel, currentPage: Int) {
 	val contentColor = MaterialTheme.colorScheme.onSurface
-	val isFolderPage = pagerState.currentPage == 0
+	val isFolderPage = currentPage == 0
 
 	/**
 	 * Size according to https://m3.material.io/components/chips/specs
@@ -676,6 +680,20 @@ fun ExitDialog(viewModel: MainViewModel, context: Context, exit: () -> Unit) {
 fun MainPreview() {
 	SyncthingandroidTheme(ThemeControls.PREVIEW_DARK_THEME, ThemeControls.isMonetEnabled) {
 		Main(viewModel<MainViewModel>()) {}
+	}
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Preview(showSystemUi = false, showBackground = false, uiMode = UI_MODE_NIGHT_YES)
+@Composable
+fun TopBarPreview() {
+	SyncthingandroidTheme() {
+		MyTopAppBar(
+			viewModel(),
+			TopAppBarDefaults.pinnedScrollBehavior(),
+			{1},
+			{}
+		)
 	}
 }
 
