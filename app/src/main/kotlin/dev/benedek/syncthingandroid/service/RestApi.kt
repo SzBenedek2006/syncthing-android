@@ -170,7 +170,8 @@ class RestApi(
 	 * Ignored devices will not trigger the "DeviceRejected" event
 	 * in [EventProcessor.onEvent].
 	 */
-	fun ignoreDevice(deviceId: String, deviceName: String?, deviceAddress: String?) {
+	fun ignoreDevice(deviceId: String?, deviceName: String?, deviceAddress: String?) {
+		deviceId ?: return
 		synchronized(configLock) {
 			// Check if the device has already been ignored.
 
@@ -199,7 +200,8 @@ class RestApi(
 	 * Ignored folders will not trigger the "FolderRejected" event
 	 * in [EventProcessor.onEvent].
 	 */
-	fun ignoreFolder(deviceId: String, folderId: String, folderLabel: String?) {
+	fun ignoreFolder(deviceId: String?, folderId: String, folderLabel: String?) {
+		deviceId ?: return
 		synchronized(configLock) {
 			val device = config?.devices?.find { it?.deviceID == deviceId } ?: return
 
@@ -247,8 +249,9 @@ class RestApi(
 	 * Override folder changes. This is the same as hitting
 	 * the "override changes" button from the web UI.
 	 */
-	fun overrideChanges(folderId: String) {
+	fun overrideChanges(folderId: String?) {
 		Log.d(TAG, "overrideChanges '$folderId'")
+		folderId ?: return
 		PostRequest(
 			context,
 			this.url,
