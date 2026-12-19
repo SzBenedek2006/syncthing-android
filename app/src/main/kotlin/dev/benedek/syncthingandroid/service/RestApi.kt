@@ -25,7 +25,7 @@ import dev.benedek.syncthingandroid.http.dto.SystemConnections
 import dev.benedek.syncthingandroid.http.dto.SystemStatus
 import dev.benedek.syncthingandroid.model.Completion
 import dev.benedek.syncthingandroid.model.Device
-import dev.benedek.syncthingandroid.model.Event
+import dev.benedek.syncthingandroid.http.dto.Event
 import dev.benedek.syncthingandroid.model.Folder
 import dev.benedek.syncthingandroid.model.IgnoredFolder
 import dev.benedek.syncthingandroid.model.Options

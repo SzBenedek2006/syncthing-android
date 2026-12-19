@@ -1,4 +1,5 @@
-package dev.benedek.syncthingandroid.model
+package dev.benedek.syncthingandroid.http.dto
+
 
 class Event {
 	var id: Int = 0

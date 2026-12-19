@@ -20,7 +20,7 @@ import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.activities.DeviceActivity
 import dev.benedek.syncthingandroid.activities.FolderActivity
 import dev.benedek.syncthingandroid.http.dto.DbCompletion
-import dev.benedek.syncthingandroid.model.Event
+import dev.benedek.syncthingandroid.http.dto.Event
 import dev.benedek.syncthingandroid.service.RestApi.OnReceiveEventListener
 import dev.benedek.syncthingandroid.util.atLeastSdk
 import dev.benedek.syncthingandroid.viewmodel.FolderViewModel
