@@ -78,6 +78,7 @@ data class NotificationAction(
 )
 
 data class Notification(
+	val id: Int,
 	val icon: ImageVector?,
 	val title: String,
 	val description: String,

@@ -230,6 +230,7 @@ private fun NotificationCardPreview() {
 	SyncthingandroidTheme() {
 		NotificationCard(
 			Notification(
+				id = 0,
 				icon = Icons.Outlined.Folder,
 				title = "New folder request.",
 				description = "Device XYXDDLOL wants to share folder 'abcdjfdklé'.",
@@ -249,6 +250,7 @@ private fun NotificationContainerPreview() {
 				notificationCard = { NotificationCard(it) },
 				notifications = List(1) {
 					Notification(
+						id = 0,
 						icon = Icons.Outlined.Folder,
 						title = "New folder request.",
 						description = "Device XYXDDLOL wants to share folder 'abcdjfdklé'.",
@@ -264,6 +266,7 @@ private fun NotificationContainerPreview() {
 				notificationCard = { NotificationCard(it) },
 				notifications = List(2) {
 					Notification(
+						id = 0,
 						icon = Icons.Outlined.Folder,
 						title = "New folder request.",
 						description = "Device XYXDDLOL wants to share folder 'abcdjfdklé'.",
