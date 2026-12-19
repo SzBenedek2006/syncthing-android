@@ -224,60 +224,6 @@ class EventProcessor(
 	}
 
 	/**
-	 * Displays a consent notification for a newly pending device connection request, allowing the
-	 * user to either accept it in [DeviceActivity] or ignore it via [SyncthingService.ACTION_IGNORE_DEVICE].
-	 *
-	 * Returns early without showing a notification if `"deviceID"` is missing from [added].
-	 *
-	 * @param added Map of pending device fields from a `PendingDevicesChanged` event or
-	 * [RestApi.getPendingDevices], expecting `"deviceID"` and optionally `"name"` and `"address"`.
-	 */
-	@RequiresPermission(POST_NOTIFICATIONS)
-	private fun onPendingDevicesChanged(added: Map<String, String>) {
-		val deviceId = added["deviceID"] ?: return
-		val deviceName = added["name"]
-		val deviceAddress = added["address"]
-
-		Log.d(TAG, "Unknown device $deviceName($deviceId) wants to connect")
-
-		val shortName = if (deviceName.isNullOrEmpty()) deviceId.take(7) else deviceName
-		val title = context.getString(R.string.device_rejected, shortName)
-		val notificationId = notificationHandler.getNotificationIdFromText(title)
-
-		val commonExtras = Bundle(3).apply {
-			putInt(DeviceActivity.EXTRA_NOTIFICATION_ID, notificationId)
-			putString(DeviceActivity.EXTRA_DEVICE_ID, deviceId)
-			putString(DeviceActivity.EXTRA_DEVICE_NAME, deviceName)
-		}
-
-		// Prepare "accept" action.
-		val piAccept = PendingIntent.getActivity(
-			context,
-			notificationId,
-			Intent(context, DeviceActivity::class.java).apply {
-				putExtras(commonExtras)
-				putExtra(DeviceActivity.EXTRA_IS_CREATE, true)
-			},
-			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-		)
-
-		// Prepare "ignore" action.
-		val piIgnore = PendingIntent.getService(
-			context,
-			0,
-			Intent(context, SyncthingService::class.java).apply {
-				putExtras(commonExtras)
-				putExtra(SyncthingService.EXTRA_DEVICE_ADDRESS, deviceAddress)
-				action = SyncthingService.ACTION_IGNORE_DEVICE
-			},
-			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-		)
-
-		// Show notification.
-		notificationHandler.showConsentNotification(notificationId, title, piAccept, piIgnore)
-	}
-
-	/**
 	 * Syncs pending device and folder requests with api to [EventProcessor]'s current state
 	 */
 	@RequiresPermission(POST_NOTIFICATIONS)
@@ -374,6 +320,60 @@ class EventProcessor(
 			Intent(context, SyncthingService::class.java).apply {
 				putExtras(commonExtras)
 				action = SyncthingService.ACTION_IGNORE_FOLDER
+			},
+			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+		)
+
+		// Show notification.
+		notificationHandler.showConsentNotification(notificationId, title, piAccept, piIgnore)
+	}
+
+	/**
+	 * Displays a consent notification for a newly pending device connection request, allowing the
+	 * user to either accept it in [DeviceActivity] or ignore it via [SyncthingService.ACTION_IGNORE_DEVICE].
+	 *
+	 * Returns early without showing a notification if `"deviceID"` is missing from [added].
+	 *
+	 * @param added Map of pending device fields from a `PendingDevicesChanged` event or
+	 * [RestApi.getPendingDevices], expecting `"deviceID"` and optionally `"name"` and `"address"`.
+	 */
+	@RequiresPermission(POST_NOTIFICATIONS)
+	private fun onPendingDevicesChanged(added: Map<String, String>) {
+		val deviceId = added["deviceID"] ?: return
+		val deviceName = added["name"]
+		val deviceAddress = added["address"]
+
+		Log.d(TAG, "Unknown device $deviceName($deviceId) wants to connect")
+
+		val shortName = if (deviceName.isNullOrEmpty()) deviceId.take(7) else deviceName
+		val title = context.getString(R.string.device_rejected, shortName)
+		val notificationId = notificationHandler.getNotificationIdFromText(title)
+
+		val commonExtras = Bundle(3).apply {
+			putInt(DeviceActivity.EXTRA_NOTIFICATION_ID, notificationId)
+			putString(DeviceActivity.EXTRA_DEVICE_ID, deviceId)
+			putString(DeviceActivity.EXTRA_DEVICE_NAME, deviceName)
+		}
+
+		// Prepare "accept" action.
+		val piAccept = PendingIntent.getActivity(
+			context,
+			notificationId,
+			Intent(context, DeviceActivity::class.java).apply {
+				putExtras(commonExtras)
+				putExtra(DeviceActivity.EXTRA_IS_CREATE, true)
+			},
+			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+		)
+
+		// Prepare "ignore" action.
+		val piIgnore = PendingIntent.getService(
+			context,
+			0,
+			Intent(context, SyncthingService::class.java).apply {
+				putExtras(commonExtras)
+				putExtra(SyncthingService.EXTRA_DEVICE_ADDRESS, deviceAddress)
+				action = SyncthingService.ACTION_IGNORE_DEVICE
 			},
 			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)
