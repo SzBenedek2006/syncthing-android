@@ -1,6 +1,5 @@
 package dev.benedek.syncthingandroid.service
 
-import android.Manifest
 import android.Manifest.permission.POST_NOTIFICATIONS
 import android.app.PendingIntent
 import android.content.Context
@@ -8,6 +7,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.media.MediaScannerConnection
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
@@ -27,6 +27,7 @@ import dev.benedek.syncthingandroid.viewmodel.FolderViewModel
 import java.io.File
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.seconds
+import kotlin.to
 
 /**
  * Run by the syncthing service to convert syncthing events into local broadcasts.
@@ -213,7 +214,16 @@ class EventProcessor(
 		}
 	}
 
-	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
+	/**
+	 * Displays a consent notification for a newly pending device connection request, allowing the
+	 * user to either accept it in [DeviceActivity] or ignore it via [SyncthingService.ACTION_IGNORE_DEVICE].
+	 *
+	 * Returns early without showing a notification if `"deviceID"` is missing from [added].
+	 *
+	 * @param added Map of pending device fields from a `PendingDevicesChanged` event or
+	 * [RestApi.getPendingDevices], expecting `"deviceID"` and optionally `"name"` and `"address"`.
+	 */
+	@RequiresPermission(POST_NOTIFICATIONS)
 	private fun onPendingDevicesChanged(added: Map<String, String>) {
 		val deviceId = added["deviceID"] ?: return
 		val deviceName = added["name"]
@@ -225,35 +235,42 @@ class EventProcessor(
 		val title = context.getString(R.string.device_rejected, shortName)
 		val notificationId = notificationHandler.getNotificationIdFromText(title)
 
-		// Prepare "accept" action.
-		val intentAccept = Intent(context, DeviceActivity::class.java).apply {
-			putExtra(DeviceActivity.EXTRA_NOTIFICATION_ID, notificationId)
-			putExtra(DeviceActivity.EXTRA_IS_CREATE, true)
-			putExtra(DeviceActivity.EXTRA_DEVICE_ID, deviceId)
-			putExtra(DeviceActivity.EXTRA_DEVICE_NAME, deviceName)
+		val commonExtras = Bundle(3).apply {
+			putInt(DeviceActivity.EXTRA_NOTIFICATION_ID, notificationId)
+			putString(DeviceActivity.EXTRA_DEVICE_ID, deviceId)
+			putString(DeviceActivity.EXTRA_DEVICE_NAME, deviceName)
 		}
+
+		// Prepare "accept" action.
 		val piAccept = PendingIntent.getActivity(
-			context, notificationId,
-			intentAccept, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+			context,
+			notificationId,
+			Intent(context, DeviceActivity::class.java).apply {
+				putExtras(commonExtras)
+				putExtra(DeviceActivity.EXTRA_IS_CREATE, true)
+			},
+			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)
 
 		// Prepare "ignore" action.
-		val intentIgnore = Intent(context, SyncthingService::class.java).apply {
-			putExtra(SyncthingService.EXTRA_NOTIFICATION_ID, notificationId)
-			putExtra(SyncthingService.EXTRA_DEVICE_ID, deviceId)
-			putExtra(SyncthingService.EXTRA_DEVICE_NAME, deviceName)
-			putExtra(SyncthingService.EXTRA_DEVICE_ADDRESS, deviceAddress)
-			action = SyncthingService.ACTION_IGNORE_DEVICE
-		}
 		val piIgnore = PendingIntent.getService(
-			context, 0,
-			intentIgnore, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+			context,
+			0,
+			Intent(context, SyncthingService::class.java).apply {
+				putExtras(commonExtras)
+				putExtra(SyncthingService.EXTRA_DEVICE_ADDRESS, deviceAddress)
+				action = SyncthingService.ACTION_IGNORE_DEVICE
+			},
+			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)
 
 		// Show notification.
 		notificationHandler.showConsentNotification(notificationId, title, piAccept, piIgnore)
 	}
 
+	/**
+	 * Syncs pending device and folder requests with api to [EventProcessor]'s current state
+	 */
 	@RequiresPermission(POST_NOTIFICATIONS)
 	private fun syncPendingRequests() {
 		api?.getPendingDevices { devices ->
@@ -295,7 +312,17 @@ class EventProcessor(
 		}
 	}
 
-	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
+	/**
+	 * Displays a consent notification for a newly pending folder share request, allowing the user
+	 * to either accept it in [FolderActivity] (creating or updating the folder depending on whether
+	 * it already exists locally) or ignore it via [SyncthingService.ACTION_IGNORE_FOLDER].
+	 *
+	 * Returns early without showing a notification if `"deviceID"` or `"folderID"` is missing from [added].
+	 *
+	 * @param added Map of pending folder fields from a `PendingFoldersChanged` event or
+	 * [RestApi.getPendingFolders], expecting `"deviceID"` and `"folderID"`, and optionally `"folderLabel"`.
+	 */
+	@RequiresPermission(POST_NOTIFICATIONS)
 	private fun onPendingFoldersChanged(added: Map<String, String>) {
 		val deviceId = added["deviceID"] ?: return
 		val folderId = added["folderID"] ?: return
@@ -312,31 +339,34 @@ class EventProcessor(
 		val title = context.getString(R.string.folder_rejected, deviceName, folderDisplayName)
 		val notificationId = notificationHandler.getNotificationIdFromText(title)
 
+		val commonExtras = Bundle().apply {
+			putInt(FolderViewModel.EXTRA_NOTIFICATION_ID, notificationId)
+			putString(SyncthingService.EXTRA_DEVICE_ID, deviceId)
+			putString(FolderViewModel.EXTRA_FOLDER_ID, folderId)
+			putString(FolderViewModel.EXTRA_FOLDER_LABEL, folderLabel)
+		}
+
 		// Prepare "accept" action.
 		val isNewFolder = api?.folders?.none { it?.id == folderId } ?: true
-		val intentAccept = Intent(context, FolderActivity::class.java).apply {
-			putExtra(FolderViewModel.EXTRA_NOTIFICATION_ID, notificationId)
-			putExtra(FolderViewModel.EXTRA_IS_CREATE, isNewFolder)
-			putExtra(FolderViewModel.EXTRA_DEVICE_ID, deviceId)
-			putExtra(FolderViewModel.EXTRA_FOLDER_ID, folderId)
-			putExtra(FolderViewModel.EXTRA_FOLDER_LABEL, folderLabel)
-		}
 		val piAccept = PendingIntent.getActivity(
-			context, notificationId,
-			intentAccept, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+			context,
+			notificationId,
+			Intent(context, FolderActivity::class.java).apply {
+				putExtras(commonExtras)
+				putExtra(FolderViewModel.EXTRA_IS_CREATE, isNewFolder)
+			},
+			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)
 
 		// Prepare "ignore" action.
-		val intentIgnore = Intent(context, SyncthingService::class.java).apply {
-			putExtra(SyncthingService.EXTRA_NOTIFICATION_ID, notificationId)
-			putExtra(SyncthingService.EXTRA_DEVICE_ID, deviceId)
-			putExtra(SyncthingService.EXTRA_FOLDER_ID, folderId)
-			putExtra(FolderViewModel.EXTRA_FOLDER_LABEL, folderLabel)
-			action = SyncthingService.ACTION_IGNORE_FOLDER
-		}
 		val piIgnore = PendingIntent.getService(
-			context, 0,
-			intentIgnore, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+			context,
+			0,
+			Intent(context, SyncthingService::class.java).apply {
+				putExtras(commonExtras)
+				action = SyncthingService.ACTION_IGNORE_FOLDER
+			},
+			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)
 
 		// Show notification.
