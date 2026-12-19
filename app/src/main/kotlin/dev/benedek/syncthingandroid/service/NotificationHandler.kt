@@ -273,12 +273,6 @@ class NotificationHandler(private val context: Context) {
 		piAccept: PendingIntent?,
 		piIgnore: PendingIntent?
 	) {
-		/**
-		 * As we know the id for a specific notification text,
-		 * we'll dismiss this notification as it may be outdated.
-		 * This is also valid if the notification does not exist.
-		 */
-		notificationManager.cancel(notificationId)
 		val n = getNotificationBuilder(infoChannel)
 			.setContentTitle(context.getString(R.string.app_name))
 			.setContentText(text)
