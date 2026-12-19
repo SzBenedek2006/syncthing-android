@@ -60,6 +60,16 @@ class EventProcessor(
 	private val notifiedDevices = mutableSetOf<String>()
 	private val notifiedFolders = mutableSetOf<String>()
 
+	private fun Any?.asStringMapList(): List<Map<String, String>>? =
+		(this as? List<*>)?.mapNotNull { item ->
+			val map = item as? Map<*, *> ?: return@mapNotNull null
+			buildMap(map.size) {
+				for ((k, v) in map) {
+					if (k is String && v is String) put(k, v)
+				}
+			}
+		}
+
 	override fun run() {
 		// Restore the last event id if the event processor may have been restarted.
 		if (lastEventId == 0L) {
@@ -85,11 +95,10 @@ class EventProcessor(
 	/**
 	 * Performs the actual event handling.
 	 */
-	@Suppress("UNCHECKED_CAST")
 	@RequiresPermission(POST_NOTIFICATIONS)
 	override fun onEvent(event: Event?) {
 		if (event == null) return
-		val mapData = event.data as? Map<String, Any?>
+		val mapData = event.data as? Map<*, *>
 		val type = event.type ?: return
 
 		when (type) {
@@ -99,7 +108,7 @@ class EventProcessor(
 			}
 
 			"PendingDevicesChanged" -> {
-				(mapData?.get("added") as? List<Map<String, String>>)?.forEach {
+				mapData?.get("added").asStringMapList()?.forEach {
 					onPendingDevicesChanged(it)
 				}
 			}
@@ -118,7 +127,7 @@ class EventProcessor(
 			}
 
 			"PendingFoldersChanged" -> {
-				(mapData?.get("added") as? List<Map<String, String>>)?.forEach {
+				(mapData?.get("added").asStringMapList())?.forEach {
 					onPendingFoldersChanged(it)
 				}
 			}
