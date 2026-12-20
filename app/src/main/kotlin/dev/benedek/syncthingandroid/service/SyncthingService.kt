@@ -206,7 +206,6 @@ class SyncthingService : Service() {
 			)
 		} else if (ACTION_IGNORE_FOLDER == action && this.currentState == State.ACTIVE) {
 			// api is not null due to State.ACTIVE
-			checkNotNull(this.api)
 			api!!.ignoreFolder(
 				intent.getStringExtra(EXTRA_DEVICE_ID), intent.getStringExtra(
 					EXTRA_FOLDER_ID
