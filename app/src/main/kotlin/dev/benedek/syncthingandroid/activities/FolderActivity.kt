@@ -73,7 +73,8 @@ class FolderActivity : SyncthingActivity() {
 						showFolderTypeDialog = viewModel.showFolderTypeDialog,
 						showFolderPullOrderDialog = viewModel.showFolderPullOrderDialog,
 						showVersioningDialog = viewModel.showVersioningDialog,
-						folderNeedsToUpdate = viewModel.folderNeedsToUpdate
+						folderNeedsToUpdate = viewModel.folderNeedsToUpdate,
+						acceptedNestedFolderRisk = viewModel.acceptedNestedFolderRisk
 					),
 					actions = FolderActions(
 						onFinish = { finish() },

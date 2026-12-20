@@ -129,6 +129,7 @@ data class FolderUiState(
 	val showFolderPullOrderDialog: Boolean = false,
 	val showVersioningDialog: Boolean = false,
 	val folderNeedsToUpdate: Boolean = false,
+	val acceptedNestedFolderRisk: Boolean = false
 )
 
 @Immutable
@@ -335,7 +336,7 @@ fun FolderScreen(
 						}
 					}
 				}
-				if (state.nestedWith?.path != null) {
+				if (state.nestedWith?.path != null && state.acceptedNestedFolderRisk == false) {
 					var msg = ""
 					if (state.isSubDir) {
 						msg = if (state.nestedWith.label != null) {

@@ -198,6 +198,7 @@ class FolderViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 	}
 
 	fun onPathChange(value: String) {
+		if (value == folder.path) return // no change
 		pathTextFieldState.setTextAndPlaceCursorAtEnd(value)
 		folder = folder.copy(path = value)
 		if (!acceptedNestedFolderRisk) checkNestedFolder()
@@ -607,9 +608,9 @@ class FolderViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 
 	fun acceptNestedFolderRisk() {
 		acceptedNestedFolderRisk = true
-		nestedWith = null
 		isParentDir = false
 		isSubDir = false
+		updateIsValidFolder()
 	}
 	private fun folderNeedsToUpdate(value: Boolean) {
 		logD("folderNeedsToUpdate = $value")
