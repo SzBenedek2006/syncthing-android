@@ -254,8 +254,9 @@ fun FolderScreen(
 						modifier = Modifier.weight(1f),
 						readOnly = !state.isCreateMode,
 						inputTransformation = InputTransformation {
+							if (changes.changeCount == 0) return@InputTransformation
 							if (
-							// If the home prefix is present and
+								// If the home prefix is present and
 								originalText.startsWith(homePrefix) &&
 								// If the homePrefix was deleted as a result of the transformation
 								asCharSequence().toString() == originalText.removePrefix(
