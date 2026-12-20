@@ -18,10 +18,16 @@ import androidx.preference.PreferenceManager
 import dev.benedek.syncthingandroid.BuildConfig
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.activities.DeviceActivity
+import dev.benedek.syncthingandroid.activities.DeviceActivity.Companion.EXTRA_IS_CREATE
 import dev.benedek.syncthingandroid.activities.FolderActivity
 import dev.benedek.syncthingandroid.http.dto.DbCompletion
 import dev.benedek.syncthingandroid.http.dto.Event
 import dev.benedek.syncthingandroid.service.RestApi.OnReceiveEventListener
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_DEVICE_ID
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_DEVICE_NAME
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_FOLDER_ID
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_FOLDER_LABEL
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_NOTIFICATION_ID
 import dev.benedek.syncthingandroid.util.atLeastSdk
 import dev.benedek.syncthingandroid.viewmodel.FolderViewModel
 import java.io.File
@@ -294,11 +300,12 @@ class EventProcessor(
 		val title = context.getString(R.string.folder_rejected, deviceName, folderDisplayName)
 		val notificationId = notificationHandler.getNotificationIdFromText(title)
 
+
 		val commonExtras = Bundle().apply {
-			putInt(FolderViewModel.EXTRA_NOTIFICATION_ID, notificationId)
-			putString(SyncthingService.EXTRA_DEVICE_ID, deviceId)
-			putString(FolderViewModel.EXTRA_FOLDER_ID, folderId)
-			putString(FolderViewModel.EXTRA_FOLDER_LABEL, folderLabel)
+			putInt(EXTRA_NOTIFICATION_ID, notificationId)
+			putString(EXTRA_DEVICE_ID, deviceId)
+			putString(EXTRA_FOLDER_ID, folderId)
+			putString(EXTRA_FOLDER_LABEL, folderLabel)
 		}
 
 		// Prepare "accept" action.
@@ -308,7 +315,7 @@ class EventProcessor(
 			notificationId,
 			Intent(context, FolderActivity::class.java).apply {
 				putExtras(commonExtras)
-				putExtra(FolderViewModel.EXTRA_IS_CREATE, isNewFolder)
+				putExtra(EXTRA_IS_CREATE, isNewFolder)
 			},
 			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)
@@ -350,9 +357,9 @@ class EventProcessor(
 		val notificationId = notificationHandler.getNotificationIdFromText(title)
 
 		val commonExtras = Bundle(3).apply {
-			putInt(DeviceActivity.EXTRA_NOTIFICATION_ID, notificationId)
-			putString(DeviceActivity.EXTRA_DEVICE_ID, deviceId)
-			putString(DeviceActivity.EXTRA_DEVICE_NAME, deviceName)
+			putInt(EXTRA_NOTIFICATION_ID, notificationId)
+			putString(EXTRA_DEVICE_ID, deviceId)
+			putString(EXTRA_DEVICE_NAME, deviceName)
 		}
 
 		// Prepare "accept" action.

@@ -617,19 +617,7 @@ class FolderViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 	}
 
 	companion object {
-		const val EXTRA_NOTIFICATION_ID: String =
-			"activities.syncthingandroid.benedek.dev.FolderActivity.NOTIFICATION_ID"
-		const val EXTRA_IS_CREATE: String =
-			"activities.syncthingandroid.benedek.dev.FolderActivity.IS_CREATE"
-		const val EXTRA_FOLDER_ID: String =
-			"activities.syncthingandroid.benedek.dev.FolderActivity.FOLDER_ID"
-		const val EXTRA_FOLDER_LABEL: String =
-			"activities.syncthingandroid.benedek.dev.FolderActivity.FOLDER_LABEL"
-		const val EXTRA_DEVICE_ID: String =
-			"activities.syncthingandroid.benedek.dev.FolderActivity.DEVICE_ID"
-
 		private const val TAG = "FolderActivity"
-
 		const val FOLDER_MARKER_NAME = ".stfolder"
 		const val IGNORE_FILE_NAME = ".stignore"
 	}

@@ -7,6 +7,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.graphics.toColorInt
+import dev.benedek.syncthingandroid.activities.DeviceActivity.Companion.EXTRA_IS_CREATE
+import dev.benedek.syncthingandroid.service.NotificationHandler
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_DEVICE_ID
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_FOLDER_ID
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_FOLDER_LABEL
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_NOTIFICATION_ID
 import dev.benedek.syncthingandroid.ui.FolderActions
 import dev.benedek.syncthingandroid.ui.FolderScreen
 import dev.benedek.syncthingandroid.ui.FolderUiState
@@ -14,10 +20,6 @@ import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 import dev.benedek.syncthingandroid.util.Util.logD
 import dev.benedek.syncthingandroid.viewmodel.FolderViewModel
-import dev.benedek.syncthingandroid.viewmodel.FolderViewModel.Companion.EXTRA_DEVICE_ID
-import dev.benedek.syncthingandroid.viewmodel.FolderViewModel.Companion.EXTRA_FOLDER_ID
-import dev.benedek.syncthingandroid.viewmodel.FolderViewModel.Companion.EXTRA_FOLDER_LABEL
-import dev.benedek.syncthingandroid.viewmodel.FolderViewModel.Companion.EXTRA_IS_CREATE
 
 
 class FolderActivity : SyncthingActivity() {
@@ -26,6 +28,10 @@ class FolderActivity : SyncthingActivity() {
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
+
+		intent.getIntExtra(EXTRA_NOTIFICATION_ID, 0)
+			.takeIf { it != 0 }
+			?.let { NotificationHandler(this).cancelConsentNotification(it) }
 
 		val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
 

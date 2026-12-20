@@ -18,6 +18,9 @@ import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.http.dto.SystemConnections
 import dev.benedek.syncthingandroid.model.Device
 import dev.benedek.syncthingandroid.service.SyncthingService
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_DEVICE_ID
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_DEVICE_NAME
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_NOTIFICATION_ID
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.Compression
 import dev.benedek.syncthingandroid.util.ThemeControls
@@ -276,12 +279,6 @@ class DeviceActivity : SyncthingActivity() {
 	}
 
 	companion object {
-		const val EXTRA_NOTIFICATION_ID: String =
-			"${BuildConfig.APPLICATION_ID}.activities.NOTIFICATION_ID"
-		const val EXTRA_DEVICE_ID: String =
-			"${BuildConfig.APPLICATION_ID}.activities.DEVICE_ID"
-		const val EXTRA_DEVICE_NAME: String =
-			"${BuildConfig.APPLICATION_ID}.activities.DEVICE_NAME"
 		const val EXTRA_IS_CREATE: String =
 			"${BuildConfig.APPLICATION_ID}.activities.IS_CREATE"
 

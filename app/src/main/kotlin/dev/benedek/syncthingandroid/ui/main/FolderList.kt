@@ -38,11 +38,13 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.benedek.syncthingandroid.R
+import dev.benedek.syncthingandroid.activities.DeviceActivity.Companion.EXTRA_IS_CREATE
 import dev.benedek.syncthingandroid.activities.FolderActivity
 import dev.benedek.syncthingandroid.http.dto.DbStatus
 import dev.benedek.syncthingandroid.model.Folder
 import dev.benedek.syncthingandroid.service.Constants
 import dev.benedek.syncthingandroid.service.SyncthingService
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_FOLDER_ID
 import dev.benedek.syncthingandroid.ui.icons.Folder
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.ui.theme.extendedColorScheme
@@ -90,8 +92,8 @@ fun FolderListItem(
 				onClickLabel = folder.label,
 				onClick = {
 					val intent = Intent(context, FolderActivity::class.java)
-						.putExtra(FolderViewModel.EXTRA_IS_CREATE, false)
-						.putExtra(FolderViewModel.EXTRA_FOLDER_ID, folder.id)
+						.putExtra(EXTRA_IS_CREATE, false)
+						.putExtra(EXTRA_FOLDER_ID, folder.id)
 					context.startActivity(intent)
 				}
 			)

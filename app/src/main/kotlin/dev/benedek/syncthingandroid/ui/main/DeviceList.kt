@@ -28,8 +28,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.activities.DeviceActivity
+import dev.benedek.syncthingandroid.activities.DeviceActivity.Companion.EXTRA_IS_CREATE
 import dev.benedek.syncthingandroid.http.dto.SystemConnections
 import dev.benedek.syncthingandroid.model.Device
+import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_DEVICE_ID
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.ui.theme.extendedColorScheme
 import dev.benedek.syncthingandroid.util.ThemeControls
@@ -76,8 +78,8 @@ fun DeviceListItem(
 				onClickLabel = device.displayName,
 				onClick = {
 					val intent = Intent(context, DeviceActivity::class.java)
-					intent.putExtra(DeviceActivity.EXTRA_IS_CREATE, false)
-					intent.putExtra(DeviceActivity.EXTRA_DEVICE_ID, device.deviceID)
+					intent.putExtra(EXTRA_IS_CREATE, false)
+					intent.putExtra(EXTRA_DEVICE_ID, device.deviceID)
 					context.startActivity(intent)
 				}
 			)

@@ -101,6 +101,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.activities.DeviceActivity
+import dev.benedek.syncthingandroid.activities.DeviceActivity.Companion.EXTRA_IS_CREATE
 import dev.benedek.syncthingandroid.activities.FolderActivity
 import dev.benedek.syncthingandroid.model.DeviceSort
 import dev.benedek.syncthingandroid.model.FolderSort
@@ -222,7 +223,7 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 						when (pagerState.currentPage) {
 							0 -> {
 								val intent = Intent(context, FolderActivity::class.java)
-									.putExtra(FolderViewModel.EXTRA_IS_CREATE, true)
+									.putExtra(EXTRA_IS_CREATE, true)
 								context.startActivity(intent)
 							}
 
