@@ -1,5 +1,10 @@
-Verzió 2.1.7.5:
-- Az új eszközkérelmek elfogadása javítva.
-- Javítva a hiba, amikor az eszköz- és mappa kérelmi értesítések nem jelentek meg.
-- Az előző oldal megjegyzése amikor az app a kezdőképernyő ikonnal lett megnyitva.
+Verzió 2.1.7.6:
+- Értesítési javítások:
+  - Összeomlások, teljesítmény és használhatóság. 
+  - Eszközök vagy mappák elfogadása, illetve elutasítása mostantól sokkal zökkenőmentesebben működik.
+- Mappák képernyő javítások:
+  - A beágyazott mappákra vonatkozó figyelmeztetés megfelelően működik. 
+  - A már hozzáadott mappák elérési útjára koppintva többé nem jelenik meg pipa.
+- Főképernyő:
+  - Jobb teljesítmény, amikor a grafikonok nem láthatók.
 

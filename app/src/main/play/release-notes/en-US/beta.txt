@@ -1,5 +1,10 @@
-Version 2.1.7.5:
-- Fix accepting new device requests.
-- Fix a bug where device and folder request notifications did not show up.
-- Remember the previous page when opening the app from the launcher.
+Version 2.1.7.6:
+- Notification fixes:
+  - Crashes, performance and usability.
+  - Accepting or rejecting a device or a folder should work much smoother.
+- Folder screen fixes:
+  - Nested folder warning works correctly.
+  - Tapping folder path on an already added folder no longer shows a checkmark.
+- Main screen:
+  - Better performance when graphs are not visible.
 
