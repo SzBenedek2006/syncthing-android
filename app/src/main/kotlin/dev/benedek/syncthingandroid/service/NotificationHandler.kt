@@ -74,9 +74,6 @@ class NotificationHandler(private val context: Context) {
 		notificationManager.createNotificationChannel(infoChannel)
 	}
 
-	private fun getNotificationBuilder(channel: NotificationChannelCompat): NotificationCompat.Builder {
-		return NotificationCompat.Builder(context, channel.id)
-	}
 
 	/**
 	 * Shows, updates or hides the notification.
@@ -149,7 +146,7 @@ class NotificationHandler(private val context: Context) {
 			stopIntent,
 			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)
-		val builder = getNotificationBuilder(channel)
+		val builder = NotificationCompat.Builder(context, channel.id)
 			.setContentTitle(context.getString(title))
 			.setSmallIcon(R.drawable.ic_stat_notify)
 			.setOngoing(true)
@@ -225,7 +222,7 @@ class NotificationHandler(private val context: Context) {
 	fun showCrashedNotification(@StringRes title: Int, force: Boolean) {
 		if (force || preferences.getBoolean("notify_crashes", false)) {
 			val intent = Intent(context, LogActivity::class.java)
-			val notification = getNotificationBuilder(infoChannel)
+			val notification = NotificationCompat.Builder(context, infoChannel.id)
 				.setContentTitle(context.getString(title))
 				.setContentText(context.getString(R.string.notification_crash_text))
 				.setSmallIcon(R.drawable.ic_stat_notify)
@@ -273,7 +270,7 @@ class NotificationHandler(private val context: Context) {
 		piAccept: PendingIntent?,
 		piIgnore: PendingIntent?
 	) {
-		val n = getNotificationBuilder(infoChannel)
+		val n = NotificationCompat.Builder(context, infoChannel.id)
 			.setContentTitle(context.getString(R.string.app_name))
 			.setContentText(text)
 			.setStyle(
@@ -292,7 +289,7 @@ class NotificationHandler(private val context: Context) {
 	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 	fun showStoragePermissionRevokedNotification() {
 		val intent = Intent(context, FirstStartActivity::class.java)
-		val n = getNotificationBuilder(infoChannel)
+		val n = NotificationCompat.Builder(context, infoChannel.id)
 			.setContentTitle(context.getString(R.string.syncthing_terminated))
 			.setContentText(context.getString(R.string.toast_write_storage_permission_required))
 			.setSmallIcon(R.drawable.ic_stat_notify)
@@ -317,7 +314,7 @@ class NotificationHandler(private val context: Context) {
 	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 	fun showStopSyncthingWarningNotification() {
 		val msg = context.getString(R.string.appconfig_receiver_background_enabled)
-		val notificationBuilder = getNotificationBuilder(infoChannel)
+		val notificationBuilder = NotificationCompat.Builder(context, infoChannel.id)
 			.setContentText(msg)
 			.setTicker(msg)
 			.setStyle(NotificationCompat.BigTextStyle().bigText(msg))
