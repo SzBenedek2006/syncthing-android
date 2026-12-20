@@ -29,8 +29,8 @@ import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_FOL
 import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_FOLDER_LABEL
 import dev.benedek.syncthingandroid.service.SyncthingService.Companion.EXTRA_NOTIFICATION_ID
 import dev.benedek.syncthingandroid.util.atLeastSdk
-import dev.benedek.syncthingandroid.viewmodel.FolderViewModel
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.seconds
 import kotlin.to
@@ -63,9 +63,8 @@ class EventProcessor(
 	val notificationHandler: NotificationHandler by lazy { NotificationHandler(context) }
 
 
-	private val notifiedDevices = mutableSetOf<String>()
-	private val notifiedFolders = mutableSetOf<String>()
-
+	private val notifiedDevices = ConcurrentHashMap<String, Int>()
+	private val notifiedFolders = ConcurrentHashMap<String, Int>()
 	private fun Any?.asStringMapList(): List<Map<String, String>>? =
 		(this as? List<*>)?.mapNotNull { item ->
 			val map = item as? Map<*, *> ?: return@mapNotNull null
@@ -113,9 +112,23 @@ class EventProcessor(
 				api.reloadConfig()
 			}
 
+			// https://docs.syncthing.net/events/pendingdeviceschanged.html
 			"PendingDevicesChanged" -> {
 				mapData?.get("added").asStringMapList()?.forEach {
-					onPendingDevicesChanged(it)
+					onPendingDevicesChanged(added = it)
+				}
+				mapData?.get("removed").asStringMapList()?.forEach {
+					onPendingDevicesChanged(removed = it)
+				}
+			}
+
+			// https://docs.syncthing.net/events/pendingfolderschanged.html
+			"PendingFoldersChanged" -> {
+				mapData?.get("added").asStringMapList()?.forEach {
+					onPendingFoldersChanged(added = it)
+				}
+				mapData?.get("removed").asStringMapList()?.forEach {
+					onPendingFoldersChanged(removed = it)
 				}
 			}
 
@@ -132,11 +145,7 @@ class EventProcessor(
 				}
 			}
 
-			"PendingFoldersChanged" -> {
-				(mapData?.get("added").asStringMapList())?.forEach {
-					onPendingFoldersChanged(it)
-				}
-			}
+
 
 			"ItemFinished" -> {
 				if (mapData == null) return
@@ -216,8 +225,6 @@ class EventProcessor(
 			mainThreadHandler.postDelayed(this, EVENT_UPDATE_INTERVAL)
 		}
 
-		notifiedDevices.clear()
-		notifiedFolders.clear()
 		syncPendingRequests()
 	}
 
@@ -236,17 +243,19 @@ class EventProcessor(
 	private fun syncPendingRequests() {
 		api?.getPendingDevices { devices ->
 			devices ?: return@getPendingDevices
-			notifiedDevices.retainAll(devices.keys)
-			devices.forEach { (id, device) ->
-				if (notifiedDevices.add(id)) {
-					onPendingDevicesChanged(
-						mapOf(
-							"deviceID" to id,
-							"name" to device.name.orEmpty(),
-							"address" to device.address.orEmpty()
-						)
-					)
+			(notifiedDevices.keys - devices.keys).forEach { key ->
+				notifiedDevices.remove(key)?.let {
+					notificationHandler.cancelConsentNotification(it)
 				}
+			}
+			devices.forEach { (id, device) ->
+				onPendingDevicesChanged(
+					added = mapOf(
+						"deviceID" to id,
+						"name" to device.name.orEmpty(),
+						"address" to device.address.orEmpty()
+					)
+				)
 			}
 		}
 
@@ -255,19 +264,18 @@ class EventProcessor(
 			val keys = folders.flatMap { (folderId, folder) ->
 				folder.offeredBy?.keys?.map { "$it/$folderId" }.orEmpty()
 			}.toSet()
-			notifiedFolders.retainAll(keys)
+			(notifiedFolders.keys - keys).forEach { key ->
+				notifiedFolders.remove(key)?.let { notificationHandler.cancelConsentNotification(it) }
+			}
 			folders.forEach { (folderId, folder) ->
 				folder.offeredBy?.forEach { (deviceId, offered) ->
-					val key = "$deviceId/$folderId"
-					if (notifiedFolders.add(key)) {
-						onPendingFoldersChanged(
-							mapOf(
-								"deviceID" to deviceId,
-								"folderID" to folderId,
-								"folderLabel" to offered.label.orEmpty()
-							)
+					onPendingFoldersChanged(
+						mapOf(
+							"deviceID" to deviceId,
+							"folderID" to folderId,
+							"folderLabel" to offered.label.orEmpty()
 						)
-					}
+					)
 				}
 			}
 		}
@@ -284,7 +292,31 @@ class EventProcessor(
 	 * [RestApi.getPendingFolders], expecting `"deviceID"` and `"folderID"`, and optionally `"folderLabel"`.
 	 */
 	@RequiresPermission(POST_NOTIFICATIONS)
-	private fun onPendingFoldersChanged(added: Map<String, String>) {
+	private fun onPendingFoldersChanged(
+		added: Map<String, String>? = null,
+		removed: Map<String, String>? = null
+	) {
+		if (removed != null) {
+			val folderId = removed["folderID"] ?: return
+			val deviceId = removed["deviceID"]
+			Log.d(TAG, "REMOVED: Pending folder $folderId for device $deviceId")
+			if (deviceId == null) {
+				notifiedFolders.keys
+					.filter { it.endsWith("/$folderId") }
+					.forEach { key ->
+						notifiedFolders.remove(key)?.let {
+							notificationHandler.cancelConsentNotification(it)
+						}
+					}
+			} else {
+				notifiedFolders.remove("$deviceId/$folderId")?.let {
+					notificationHandler.cancelConsentNotification(it)
+				}
+			}
+			return
+		}
+		if (added == null) return
+
 		val deviceId = added["deviceID"] ?: return
 		val folderId = added["folderID"] ?: return
 		val folderLabel = added["folderLabel"]
@@ -300,6 +332,7 @@ class EventProcessor(
 		val title = context.getString(R.string.folder_rejected, deviceName, folderDisplayName)
 		val notificationId = notificationHandler.getNotificationIdFromText(title)
 
+		if (notifiedFolders.putIfAbsent("$deviceId/$folderId", notificationId) != null) return
 
 		val commonExtras = Bundle().apply {
 			putInt(EXTRA_NOTIFICATION_ID, notificationId)
@@ -345,7 +378,20 @@ class EventProcessor(
 	 * [RestApi.getPendingDevices], expecting `"deviceID"` and optionally `"name"` and `"address"`.
 	 */
 	@RequiresPermission(POST_NOTIFICATIONS)
-	private fun onPendingDevicesChanged(added: Map<String, String>) {
+	private fun onPendingDevicesChanged(
+		added: Map<String, String>? = null,
+		removed: Map<String, String>? = null
+	) {
+		if (removed != null) {
+			val deviceId = removed["deviceID"] ?: return
+			Log.d(TAG, "REMOVED: Pending device $deviceId")
+			notifiedDevices.remove(deviceId)?.let {
+				notificationHandler.cancelConsentNotification(it)
+			}
+			return
+		}
+		if (added == null) return
+
 		val deviceId = added["deviceID"] ?: return
 		val deviceName = added["name"]
 		val deviceAddress = added["address"]
@@ -355,6 +401,8 @@ class EventProcessor(
 		val shortName = if (deviceName.isNullOrEmpty()) deviceId.take(7) else deviceName
 		val title = context.getString(R.string.device_rejected, shortName)
 		val notificationId = notificationHandler.getNotificationIdFromText(title)
+
+		if (notifiedDevices.putIfAbsent(deviceId, notificationId) != null) return
 
 		val commonExtras = Bundle(3).apply {
 			putInt(EXTRA_NOTIFICATION_ID, notificationId)
