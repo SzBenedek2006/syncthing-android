@@ -472,6 +472,18 @@ class FolderViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 			isPathWritable = file.canWrite() && file.canRead()
 		} else {
 			val parentDir = file.parentFile
+			fun checkFileName(file: File): Boolean {
+				return try {
+					if (file.createNewFile()) {
+						file.delete() // Clean up instantly if successful
+						true
+					} else {
+						false
+					}
+				} catch (_: IOException) {
+					false
+				}
+			}
 			isPathWritable =
 				parentDir != null && parentDir.canWrite() && parentDir.canRead() && checkFileName(
 					file
@@ -580,20 +592,6 @@ class FolderViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 		} catch (e: ActivityNotFoundException) {
 			Log.w(TAG, e)
 			Toast.makeText(context, R.string.edit_ignore_file_error, Toast.LENGTH_SHORT).show()
-		}
-	}
-
-
-	private fun checkFileName(file: File): Boolean {
-		return try {
-			if (file.createNewFile()) {
-				file.delete() // Clean up instantly if successful
-				true
-			} else {
-				false
-			}
-		} catch (_: IOException) {
-			false
 		}
 	}
 
