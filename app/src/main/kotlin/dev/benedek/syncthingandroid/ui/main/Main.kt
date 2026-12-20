@@ -10,15 +10,11 @@ import android.widget.Toast
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.ReportDrawn
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,10 +27,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Devices
@@ -44,8 +38,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ChipColors
-import androidx.compose.material3.DrawerDefaults
-import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -54,7 +46,6 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationBar
@@ -66,8 +57,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -78,7 +69,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -109,15 +99,15 @@ import dev.benedek.syncthingandroid.model.Sort
 import dev.benedek.syncthingandroid.service.SyncthingService
 import dev.benedek.syncthingandroid.ui.icons.ContentCopy
 import dev.benedek.syncthingandroid.ui.icons.Share
-import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
 import dev.benedek.syncthingandroid.ui.reusable.AssistChipTokens
+import dev.benedek.syncthingandroid.ui.reusable.cards.NotificationCard
 import dev.benedek.syncthingandroid.ui.reusable.cards.NotificationContainer
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.CustomDialog
+import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
 import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 import dev.benedek.syncthingandroid.util.ThemeControls.isBlurEnabled
-import dev.benedek.syncthingandroid.viewmodel.FolderViewModel
 import dev.benedek.syncthingandroid.viewmodel.MainViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -357,28 +347,9 @@ private fun MyTopAppBar(
 	currentPage: () -> Int,
 	onMenuClick: () -> Unit
 ) {
-	val scope = rememberCoroutineScope()
-
-	val barColors = TopAppBarDefaults.topAppBarColors(
-		containerColor = MaterialTheme.colorScheme.background,
-		titleContentColor = MaterialTheme.colorScheme.onBackground,
-		scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
-	)
-
-	val isScrolled by remember(scrollBehavior) {
-		derivedStateOf { scrollBehavior.state.overlappedFraction > 0.01f }
-	}
-
-	val containerColor = animateColorAsState(
-		targetValue = if (isScrolled) barColors.scrolledContainerColor else barColors.containerColor,
-		//animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-		label = "TopBarContainerColor",
-	)
-
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
-			.drawBehind{ drawRect(containerColor.value) } // Maybe can add blur this way
 			.pointerInput(Unit) {}
 	) {
 		TopAppBar(
@@ -396,26 +367,23 @@ private fun MyTopAppBar(
 			actions = {
 				SortMenu(viewModel, currentPage())
 			},
-			colors = barColors.copy(
-				containerColor = Color.Transparent,
-				scrolledContainerColor = Color.Transparent
+			colors = TopAppBarDefaults.topAppBarColors(
+				containerColor = MaterialTheme.colorScheme.surfaceContainer,
+				scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
 			),
 			scrollBehavior = scrollBehavior
 		)
 		ThemedHorizontalDivider()
 
-		CompositionLocalProvider(LocalContentColor provides barColors.titleContentColor) {
-			Box(
-				modifier = Modifier
-					.fillMaxWidth()
-					// Match horizontal cutouts/insets without re-applying the top status bar inset
-					.windowInsetsPadding(
-						TopAppBarDefaults.windowInsets.only(WindowInsetsSides.Horizontal)
-					)
-			) {
-				NotificationContainer(listOf(), Modifier.fillMaxWidth())
-			}
-		}
+		NotificationContainer(
+			notificationCard = { NotificationCard(it) },
+			notifications = listOf(),
+			modifier = Modifier
+				.fillMaxWidth()
+				.windowInsetsPadding(
+					TopAppBarDefaults.windowInsets.only(WindowInsetsSides.Horizontal)
+				)
+		)
 
 	}
 }
@@ -688,10 +656,15 @@ fun MainPreview() {
 @Preview(showSystemUi = false, showBackground = false, uiMode = UI_MODE_NIGHT_YES)
 @Composable
 fun TopBarPreview() {
-	SyncthingandroidTheme() {
+	SyncthingandroidTheme(ThemeControls.PREVIEW_DARK_THEME, ThemeControls.isMonetEnabled) {
 		MyTopAppBar(
 			viewModel(),
-			TopAppBarDefaults.pinnedScrollBehavior(),
+			TopAppBarDefaults.pinnedScrollBehavior(
+				rememberTopAppBarState(
+					initialHeightOffsetLimit = -100f, // non-zero so overlappedFraction > 0 on frame 0
+					initialContentOffset = -50f,      // overlappedFraction = 0.5
+				)
+			),
 			{1},
 			{}
 		)
