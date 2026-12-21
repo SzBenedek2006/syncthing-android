@@ -69,7 +69,7 @@ class EventProcessor(
 		(this as? List<*>)?.mapNotNull { item ->
 			val map = item as? Map<*, *> ?: return@mapNotNull null
 			buildMap(map.size) {
-				for ((k, v) in map) {
+				for ([k, v] in map) {
 					if (k is String && v is String) put(k, v)
 				}
 			}
@@ -248,7 +248,7 @@ class EventProcessor(
 					notificationHandler.cancelConsentNotification(it)
 				}
 			}
-			devices.forEach { (id, device) ->
+			devices.forEach { [id, device] ->
 				onPendingDevicesChanged(
 					added = mapOf(
 						"deviceID" to id,
@@ -261,14 +261,14 @@ class EventProcessor(
 
 		api?.getPendingFolders { folders ->
 			folders ?: return@getPendingFolders
-			val keys = folders.flatMap { (folderId, folder) ->
+			val keys = folders.flatMap { [folderId, folder] ->
 				folder.offeredBy?.keys?.map { "$it/$folderId" }.orEmpty()
 			}.toSet()
 			(notifiedFolders.keys - keys).forEach { key ->
 				notifiedFolders.remove(key)?.let { notificationHandler.cancelConsentNotification(it) }
 			}
-			folders.forEach { (folderId, folder) ->
-				folder.offeredBy?.forEach { (deviceId, offered) ->
+			folders.forEach { [folderId, folder] ->
+				folder.offeredBy?.forEach { [deviceId, offered] ->
 					onPendingFoldersChanged(
 						mapOf(
 							"deviceID" to deviceId,

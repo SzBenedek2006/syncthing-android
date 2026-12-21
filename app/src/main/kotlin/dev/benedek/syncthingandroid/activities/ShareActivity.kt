@@ -66,7 +66,7 @@ class ShareActivity : StateDialogActivity() {
 	private var binding: ActivityShareBinding? = null
 
 	val folderPickerLauncher =
-		registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { (resultCode, data) ->
+		registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { [resultCode, data] ->
 			if (resultCode == RESULT_OK) {
 
 				val selectedFolder =
