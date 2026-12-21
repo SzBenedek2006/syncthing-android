@@ -416,7 +416,7 @@ class EventProcessor(
 			notificationId,
 			Intent(context, DeviceActivity::class.java).apply {
 				putExtras(commonExtras)
-				putExtra(DeviceActivity.EXTRA_IS_CREATE, true)
+				putExtra(EXTRA_IS_CREATE, true)
 			},
 			PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 		)

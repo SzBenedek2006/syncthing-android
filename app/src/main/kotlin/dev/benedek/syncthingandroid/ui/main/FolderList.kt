@@ -147,7 +147,7 @@ fun FolderListItem(
 				Button(
 					onClick = {
 						val intent = Intent(context, SyncthingService::class.java)
-							.putExtra(SyncthingService.EXTRA_FOLDER_ID, folder.id)
+							.putExtra(EXTRA_FOLDER_ID, folder.id)
 						intent.setAction(SyncthingService.ACTION_OVERRIDE_CHANGES)
 						context.startService(intent)
 					},

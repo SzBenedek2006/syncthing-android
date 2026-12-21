@@ -219,7 +219,7 @@ fun Main(viewModel: MainViewModel, exit: () -> Unit) {
 
 							1 -> {
 								val intent = Intent(context, DeviceActivity::class.java)
-									.putExtra(DeviceActivity.EXTRA_IS_CREATE, true)
+									.putExtra(EXTRA_IS_CREATE, true)
 								context.startActivity(intent)
 							}
 
