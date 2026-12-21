@@ -20,7 +20,7 @@ import dev.benedek.syncthingandroid.ui.reusable.value
 @Composable
 fun DenyButton(
 	onClick: () -> Unit,
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	enabled: Boolean = true,
 	shape: Shape = ButtonDefaults.outlinedShape,
 	colors: ButtonColors? = null,

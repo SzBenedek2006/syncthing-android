@@ -80,7 +80,7 @@ const val dialogAnimationDelayMs = 50
 fun ComposeDialog(
 	onOk: (() -> Unit)?,
 	onCancel: (() -> Unit)?,
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	onDismiss: () -> Unit,
 	title: String? = null,
 	description: String? = null,
@@ -243,7 +243,7 @@ fun myExitTransition(delay: Int = 0) =
 fun DialogCard(
 	onOk: (() -> Unit)?,
 	onCancel: (() -> Unit)?,
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	title: String? = null,
 	description: String? = null,
 	content: @Composable (() -> Unit)? = null,

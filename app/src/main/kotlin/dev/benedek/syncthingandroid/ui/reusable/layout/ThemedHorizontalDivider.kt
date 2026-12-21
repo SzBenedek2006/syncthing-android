@@ -15,7 +15,7 @@ import dev.benedek.syncthingandroid.util.ThemeControls
 
 @Composable
 fun ThemedHorizontalDivider(
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	thickness: Dp = ThemeControls.dividerThickness.dp,
 	color: Color = DividerDefaults.color,
 ) {

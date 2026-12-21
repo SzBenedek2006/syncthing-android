@@ -49,7 +49,7 @@ import dev.benedek.syncthingandroid.util.ThemeControls
 
 @Composable
 fun OptionTile(
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	enabled: Boolean = true,
 	shape: Shape = RectangleShape,
 	interactionSource: MutableInteractionSource? = null,
@@ -205,7 +205,7 @@ fun OptionTile(
 
 @Composable
 fun StatTile(
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	title: String? = null,
 	description: String? = null,
 	chart: @Composable (() -> Unit)? = null,

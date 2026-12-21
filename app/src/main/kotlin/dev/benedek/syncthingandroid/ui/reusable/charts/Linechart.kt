@@ -29,7 +29,7 @@ import kotlinx.coroutines.runBlocking
 @Composable
 fun ComposeBasicLineChart(
 	values: List<Number>,
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	maxValue: Number = values.maxOf { it.toDouble() },
 	render: Boolean = false
 ) {
@@ -49,7 +49,7 @@ fun ComposeBasicLineChart(
 private fun ComposeBasicLineChart(
 	modelProducer: CartesianChartModelProducer,
 	maxValue: Number,
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 ) {
 	val color = MaterialTheme.colorScheme.primary
 

@@ -39,7 +39,7 @@ import dev.benedek.syncthingandroid.util.ThemeControls
 @Composable
 fun WarningCard(
 	description: String,
-	modifier: Modifier = Modifier.Companion,
+	modifier: Modifier = Modifier,
 	isError: Boolean = false,
 	options: @Composable (() -> Unit)? = null,
 	advancedDescription: String? = null,

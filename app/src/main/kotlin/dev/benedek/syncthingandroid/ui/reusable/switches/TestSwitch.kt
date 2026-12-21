@@ -21,7 +21,7 @@ fun TestSwitch(
 	label: String,
 	checked: Boolean,
 	onCheckedChange: (Boolean) -> Unit,
-	modifier: Modifier = Modifier.Companion
+	modifier: Modifier = Modifier
 ) {
 	Row(
 		modifier = modifier
