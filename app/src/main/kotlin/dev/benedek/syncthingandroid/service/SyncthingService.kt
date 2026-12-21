@@ -1,16 +1,17 @@
 package dev.benedek.syncthingandroid.service
 
+import android.Manifest.permission.POST_NOTIFICATIONS
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import androidx.core.app.ActivityCompat.checkSelfPermission
 import androidx.core.app.NotificationManagerCompat
-import androidx.preference.PreferenceManager
+import androidx.core.content.PermissionChecker.PERMISSION_GRANTED
 import dev.benedek.syncthingandroid.BuildConfig
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.http.PollWebGuiAvailableTask
@@ -392,8 +393,10 @@ class SyncthingService : Service() {
 		}
 
 		if (eventProcessor == null) {
-			eventProcessor = EventProcessor(this@SyncthingService, this.api)
-			eventProcessor!!.start()
+			eventProcessor = EventProcessor(this@SyncthingService, this.api).also {
+				if (checkSelfPermission(this, POST_NOTIFICATIONS) != PERMISSION_GRANTED) return
+				it.start()
+			}
 		}
 	}
 
