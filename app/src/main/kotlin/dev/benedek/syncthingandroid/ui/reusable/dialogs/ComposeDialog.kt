@@ -1,6 +1,5 @@
 package dev.benedek.syncthingandroid.ui.reusable.dialogs
 
-import android.R
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.annotation.FloatRange
 import androidx.compose.animation.AnimatedVisibility
@@ -85,8 +84,8 @@ fun ComposeDialog(
 	title: String? = null,
 	description: String? = null,
 	content: @Composable (() -> Unit)? = null,
-	okText: String = stringResource(R.string.ok),
-	cancelText: String = stringResource(R.string.cancel),
+	okText: String = stringResource(android.R.string.ok),
+	cancelText: String = stringResource(android.R.string.cancel),
 	@FloatRange(0.0, 1.0) animationProgress: Float? = null,
 	shouldCancel: Boolean = false
 ) {
@@ -247,8 +246,8 @@ fun DialogCard(
 	title: String? = null,
 	description: String? = null,
 	content: @Composable (() -> Unit)? = null,
-	okText: String = stringResource(R.string.ok),
-	cancelText: String = stringResource(R.string.cancel),
+	okText: String = stringResource(android.R.string.ok),
+	cancelText: String = stringResource(android.R.string.cancel),
 	transition: Transition<Boolean>,
 ) {
 	Surface(
@@ -372,7 +371,7 @@ fun ComposeDialogPreview() {
 					onCancel = {},
 					modifier = Modifier.Companion,
 					onDismiss = {},
-					// title = stringResource(R.string.dialog_discard_changes),
+					// title = stringResource(android.R.string.dialog_discard_changes),
 					title = "Discard unsaved changes?",
 					description = "You have modified settings. Are you sure you want to discard your changes and go back?",
 					content = null,

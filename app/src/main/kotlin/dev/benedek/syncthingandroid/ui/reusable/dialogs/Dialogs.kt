@@ -1,6 +1,5 @@
 package dev.benedek.syncthingandroid.ui.reusable.dialogs
 
-import android.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -159,8 +158,8 @@ fun CustomDialog(
 	onDismissRequest: () -> Unit,
 	onOk: (() -> Unit)?,
 
-	okText: String = stringResource(R.string.ok),
-	cancelText: String = stringResource(R.string.cancel),
+	okText: String = stringResource(android.R.string.ok),
+	cancelText: String = stringResource(android.R.string.cancel),
 	content: @Composable (() -> Unit)? = null
 ) {
 
@@ -223,14 +222,14 @@ fun DeleteDialog(
 			TextButton(
 				onClick = onOk
 			) {
-				Text(stringResource(R.string.ok))
+				Text(stringResource(android.R.string.ok))
 			}
 		},
 		dismissButton = {
 			TextButton(
 				onClick = onCancel ?: onDismissRequest ?: {}
 			) {
-				Text(stringResource(R.string.cancel))
+				Text(stringResource(android.R.string.cancel))
 			}
 		},
 		title = title?.let { { Text(it) } },
