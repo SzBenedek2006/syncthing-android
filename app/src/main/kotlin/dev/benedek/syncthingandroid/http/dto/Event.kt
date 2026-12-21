@@ -1,3 +1,5 @@
+@file:Suppress("UnusedImport")
+
 package dev.benedek.syncthingandroid.http.dto
 
 import dev.benedek.syncthingandroid.http.GetRequest.Companion.URI_EVENTS
@@ -8,6 +10,7 @@ import dev.benedek.syncthingandroid.http.GetRequest.Companion.URI_EVENTS
  *
  * [Online docs](https://docs.syncthing.net/dev/events.html)
  */
+@Suppress("unused")
 class Event {
 	var id: Int = 0
 	var globalID: Int = 0

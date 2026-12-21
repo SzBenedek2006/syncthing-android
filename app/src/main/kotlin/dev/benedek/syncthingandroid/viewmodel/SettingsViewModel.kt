@@ -23,6 +23,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.lang.ref.WeakReference
+import kotlin.time.Duration.Companion.milliseconds
 import dev.benedek.syncthingandroid.util.exportConfig as exportConfigImpl
 import dev.benedek.syncthingandroid.util.importConfig as importConfigImpl
 
@@ -137,7 +138,7 @@ class SettingsViewModel : ViewModel() {
 				if (device != null && device.name != newName) {
 					device.name = newName
 					currentApi.editDevice(device)
-					delay(1000)
+					delay(1000.milliseconds)
 					currentApi.saveConfigAndRestart()
 				}
 			} catch (e: Exception) {
@@ -216,19 +217,13 @@ class SettingsViewModel : ViewModel() {
 
 				if (changed) {
 					currentApi.editSettings(gui, options)
-					delay(1000)
+					delay(1000.milliseconds)
 					currentApi.saveConfigAndRestart()
 				}
 			} catch (e: Exception) {
 				Log.d("SettingsViewModel", e.toString())
 			}
 		}
-	}
-
-	fun refreshRunConditionsAndNotifications() {
-		val service = serviceReference?.get() ?: return
-		service.evaluateRunConditions()
-		service.notificationHandler.updatePersistentNotification(service)
 	}
 
 	fun restartSyncthing() {
@@ -252,7 +247,7 @@ class SettingsViewModel : ViewModel() {
 				val hasRoot = Shell.SU::available
 				if (!hasRoot()) {
 					withContext(Dispatchers.Main) {
-						delay(150)
+						delay(150.milliseconds)
 						useRoot.value = false
 						Toast.makeText(context, R.string.toast_root_denied, Toast.LENGTH_SHORT)
 							.show()

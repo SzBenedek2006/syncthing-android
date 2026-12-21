@@ -5,6 +5,7 @@ import android.text.TextUtils
 /**
  * TODO: Move to dto
  */
+@Suppress("unused")
 data class RemoteIgnoredDevice(
 	var time: String = "",
 	var deviceID: String = "",

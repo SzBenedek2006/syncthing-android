@@ -133,7 +133,7 @@ fun WarningCard(
 @Composable
 fun WarningCardPreview() {
 	SyncthingandroidTheme(ThemeControls.PREVIEW_DARK_THEME, ThemeControls.isMonetEnabled) {
-		Surface() {
+		Surface {
 			WarningCard(
 				"MAO",
 				Modifier

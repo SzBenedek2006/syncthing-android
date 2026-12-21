@@ -85,7 +85,7 @@ fun Behaviour(contentPadding: PaddingValues) {
 		)
 		atMostSdk(23) {
 			if (languageData != null) {
-				val (codes, map, _) = languageData
+				val [codes, map, _] = languageData
 				listPreference(
 					key = Languages.PREFERENCE_LANGUAGE,
 					title = { Text(stringResource(R.string.preference_language_title)) },

@@ -1,4 +1,4 @@
-@file:Suppress("ObjectPropertyName", "BooleanLiteralArgument")
+@file:Suppress("ObjectPropertyName")
 
 package dev.benedek.syncthingandroid.ui.icons
 

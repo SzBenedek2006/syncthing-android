@@ -34,10 +34,7 @@ class EnhancedEditText : AppCompatEditText {
 	}
 
 	override fun performClick(): Boolean {
-		return if (isEnabled)
-			super.performClick()
-		else
-			false
+		return isEnabled && super.performClick()
 	}
 
 	override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {

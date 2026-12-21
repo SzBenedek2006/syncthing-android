@@ -354,8 +354,6 @@ class FolderPickerActivity : SyncthingActivity(), AdapterView.OnItemClickListene
 		const val EXTRA_RESULT_DIRECTORY: String =
 			"activities.syncthingandroid.benedek.dev.FolderPickerActivity.RESULT_DIRECTORY"
 
-		const val DIRECTORY_REQUEST_CODE: Int = 234
-
 		@JvmStatic
 		fun createIntent(
 			context: Context?,

@@ -57,8 +57,8 @@ import dev.benedek.syncthingandroid.activities.WebGuiActivity
 import dev.benedek.syncthingandroid.ui.icons.Autorenew
 import dev.benedek.syncthingandroid.ui.icons.QrCode
 import dev.benedek.syncthingandroid.ui.icons.SyncthingForAndroidNew
-import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.reusable.charts.ComposeBasicLineChart
+import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.reusable.tiles.OptionTile
 import dev.benedek.syncthingandroid.ui.reusable.tiles.StatTile
 import dev.benedek.syncthingandroid.ui.reusable.topBorderWithCorners
@@ -83,10 +83,10 @@ fun MainModalDrawerSheet(
 
 	val contentColor = MaterialTheme.colorScheme.onSurface
 	val color = Color.Transparent
-	val red = MaterialTheme.extendedColorScheme.red.color
-	val green = MaterialTheme.extendedColorScheme.green.color
-	val blue = MaterialTheme.extendedColorScheme.blue.color
-	val yellow = MaterialTheme.extendedColorScheme.yellow.color
+	val red = extendedColorScheme.red.color
+	val green = extendedColorScheme.green.color
+	val blue = extendedColorScheme.blue.color
+	val yellow = extendedColorScheme.yellow.color
 
 	val state = drawerState()
 	val isVisible = state.isOpen || state.targetValue == DrawerValue.Open

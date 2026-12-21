@@ -1,3 +1,7 @@
+@file:Suppress(
+	"unused"
+)
+
 package dev.benedek.syncthingandroid.util
 
 import android.os.Build

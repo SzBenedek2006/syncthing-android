@@ -33,7 +33,6 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.seconds
-import kotlin.to
 
 /**
  * Run by the syncthing service to convert syncthing events into local broadcasts.

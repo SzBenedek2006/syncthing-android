@@ -55,7 +55,7 @@ fun AppScaffold(
 	AppScaffold(
 		modifier = modifier,
 		topBar = {
-			Column() {
+			Column {
 				TopAppBar(
 					title = { Text(topAppBarTitle) },
 					navigationIcon = {

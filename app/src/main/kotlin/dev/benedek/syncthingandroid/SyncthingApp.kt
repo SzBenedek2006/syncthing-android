@@ -94,7 +94,6 @@ class SyncthingApp : Application() {
 			else -> "release"
 		}
 		val packageInfo = this.packageManager.getPackageInfo(packageName, 0)
-		@Suppress("Deprecation")
 		PackageInfo.VERSION_CODE = packageInfo.versionCode
 		PackageInfo.VERSION_NAME = packageInfo.versionName
 	}

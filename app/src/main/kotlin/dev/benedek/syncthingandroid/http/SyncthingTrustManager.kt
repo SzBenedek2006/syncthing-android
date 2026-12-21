@@ -46,6 +46,7 @@ internal class SyncthingTrustManager(private val httpsCertPath: File?) : X509Tru
 	}
 
 	companion object {
+		@Suppress("unused")
 		private const val TAG = "SyncthingTrustManager"
 	}
 }

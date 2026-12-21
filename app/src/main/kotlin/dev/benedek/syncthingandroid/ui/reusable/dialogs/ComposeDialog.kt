@@ -145,7 +145,7 @@ fun ComposeDialog(
 	LaunchedEffect(transitionState) {
 		snapshotFlow { Pair(shouldDisplayState, currentProgressState) } // OK
 			.conflate()
-			.collect { (shouldDisplay, currentProgress) ->
+			.collect { [shouldDisplay, currentProgress] ->
 				if (currentProgress != null) {
 					transitionState.seekTo(fraction = currentProgress, targetState = shouldDisplay)
 				} else if (transitionState.currentState == shouldDisplay) {

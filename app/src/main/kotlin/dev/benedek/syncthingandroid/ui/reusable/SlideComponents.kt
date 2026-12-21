@@ -1,6 +1,5 @@
 package dev.benedek.syncthingandroid.ui.reusable
 
-import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -52,24 +51,6 @@ import dev.benedek.syncthingandroid.ui.icons.SyncthingForAndroidNew
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 
-
-@SuppressLint("ModifierParameter")
-@Composable
-fun SlideWelcomeTitle(
-	text: String,
-	modifier: Modifier = Modifier.padding(30.dp),
-	fontSize: TextUnit = 30.sp,
-	textAlign: TextAlign? = TextAlign.Center,
-	lineHeight: TextUnit = 30.sp
-) {
-	Text(
-		text = text,
-		modifier = modifier,
-		fontSize = fontSize,
-		textAlign = textAlign,
-		lineHeight = lineHeight
-	)
-}
 
 @Composable
 fun SlideTitle(
@@ -254,13 +235,6 @@ fun AdaptiveSlideLayout(
 }
 
 
-@Preview(uiMode = ThemeControls.UI_MODE)
-@Composable
-fun SlideWelcomeTitlePreview() {
-	SyncthingandroidTheme(ThemeControls.PREVIEW_DARK_THEME, ThemeControls.isMonetEnabled) {
-		Surface { SlideWelcomeTitle("Welcome to Syncthing") }
-	}
-}
 
 @Preview(uiMode = ThemeControls.UI_MODE)
 @Composable

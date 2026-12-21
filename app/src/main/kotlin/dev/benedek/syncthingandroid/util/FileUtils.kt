@@ -153,7 +153,7 @@ object FileUtils {
 				return null
 			}
 			// Extract the volumeId, e.g. "abcd-efgh"
-			val volumeId: String? = segments[2]
+			val volumeId: String = segments[2]
 			// Build the content Uri for our private "files" folder.
 			return ("content://com.android.externalstorage.documents/document/" +
 					volumeId + "%3AAndroid%2Fdata%2F" +
@@ -167,11 +167,7 @@ object FileUtils {
 	private fun getVolumeIdFromTreeUri(treeUri: Uri?): String? {
 		val docId = DocumentsContract.getTreeDocumentId(treeUri)
 		val split = docId.split(":".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-		return if (split.isNotEmpty()) {
-			split[0]
-		} else {
-			null
-		}
+		return split.firstOrNull()
 	}
 
 	private fun getDocumentPathFromTreeUri(treeUri: Uri?): String {

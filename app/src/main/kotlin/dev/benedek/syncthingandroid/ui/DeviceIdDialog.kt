@@ -13,7 +13,7 @@ fun DeviceIdDialog() {
 @Preview
 @Composable
 fun DeviceIdDialogPreview() {
-	SyncthingandroidTheme() {
+	SyncthingandroidTheme {
 		DeviceIdDialog()
 	}
 }

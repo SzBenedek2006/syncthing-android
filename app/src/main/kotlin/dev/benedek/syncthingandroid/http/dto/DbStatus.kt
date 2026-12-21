@@ -1,3 +1,5 @@
+@file:Suppress("UnusedImport")
+
 package dev.benedek.syncthingandroid.http.dto
 
 import androidx.annotation.StringRes
@@ -8,6 +10,7 @@ import dev.benedek.syncthingandroid.http.GetRequest.Companion.URI_CONNECTIONS
  * This contains the data returned by GET [URI_CONNECTIONS] (`/rest/system/connections` )
  * This is up to date as of Syncthing version 2.1
  */
+@Suppress("unused")
 data class DbStatus(
 	var globalBytes: Long = 0,
 	var globalDeleted: Long = 0,

@@ -297,7 +297,7 @@ class SyncthingService : Service() {
 					val areEnabled = NotificationManagerCompat.from(this).areNotificationsEnabled()
 					val hasPermission = atLeastSdk(Build.VERSION_CODES.TIRAMISU) {
 						this.checkSelfPermission(
-							android.Manifest.permission.POST_NOTIFICATIONS
+							POST_NOTIFICATIONS
 						) == PackageManager.PERMISSION_GRANTED
 					} ?: true
 

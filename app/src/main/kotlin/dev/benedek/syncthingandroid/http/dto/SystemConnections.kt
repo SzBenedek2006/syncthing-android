@@ -1,3 +1,5 @@
+@file:Suppress("UnusedImport")
+
 package dev.benedek.syncthingandroid.http.dto
 
 import dev.benedek.syncthingandroid.http.GetRequest.Companion.URI_CONNECTIONS

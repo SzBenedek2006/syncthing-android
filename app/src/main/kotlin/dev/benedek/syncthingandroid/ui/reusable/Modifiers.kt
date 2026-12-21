@@ -4,9 +4,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -33,19 +31,6 @@ fun Modifier.preventClicksWhenExiting(): Modifier = composed {
 			}
 		}
 	}
-}
-
-fun Modifier.topBorder(strokeWidth: Dp, color: Color) = this.drawBehind {
-	val strokeWidthPx = strokeWidth.toPx()
-	// Offset by half the stroke width so it draws perfectly inside the bounds
-	val y = strokeWidthPx / 2f
-
-	drawLine(
-		color = color,
-		start = Offset(x = 0f, y = y),
-		end = Offset(x = size.width, y = y),
-		strokeWidth = strokeWidthPx
-	)
 }
 
 /**

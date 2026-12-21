@@ -1,9 +1,6 @@
 package dev.benedek.syncthingandroid.util
 
-import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.content.SharedPreferences
 import android.text.TextUtils
 import androidx.core.content.edit
@@ -51,24 +48,6 @@ class Languages(context: Context) {
 		resources.updateConfiguration(config, resources.displayMetrics)
 	}
 
-	/**
-	 * Force reload the [to make language changes take effect.][Activity]
-	 *
-	 * @param activity the `Activity` to force reload
-	 */
-	@SuppressLint("ApplySharedPref")
-	fun forceChangeLanguage(activity: Activity, newLanguage: String?) {
-		preferences.edit(commit = true) { putString(PREFERENCE_LANGUAGE, newLanguage) }
-		setLanguage(activity)
-		val intent = activity.intent ?: return // when launched as LAUNCHER
-
-		intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-		activity.finish()
-		activity.overridePendingTransition(0, 0)
-		activity.startActivity(intent)
-		activity.overridePendingTransition(0, 0)
-	}
-
 	val allNames: Array<String?>
 		/**
 		 * @return an array of the names of all the supported languages, sorted to
@@ -87,7 +66,7 @@ class Languages(context: Context) {
 		}
 
 	init {
-		val tmpMap: MutableMap<String?, String?> = TreeMap<String?, String?>()
+		val tmpMap: MutableMap<String?, String?> = TreeMap()
 		val locales = listOf(*LOCALES_TO_TEST)
 		// Capitalize language names
 		val sortedLocales = locales.filterNotNull()
@@ -108,7 +87,7 @@ class Languages(context: Context) {
 
 		/* SYSTEM_DEFAULT is a fake one for displaying in a chooser menu. */
 		tmpMap[USE_SYSTEM_DEFAULT] = context.getString(R.string.pref_language_default)
-		availableLanguages = Collections.unmodifiableMap<String?, String?>(tmpMap)
+		availableLanguages = Collections.unmodifiableMap(tmpMap)
 	}
 
 	@Suppress("JoinDeclarationAndAssignment")

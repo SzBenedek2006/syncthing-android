@@ -39,11 +39,12 @@ data class Folder(
 		private val validDefaultRegex = Regex("^[a-z0-9]{5}-[a-z0-9]{5}$")
 		private val validRegex = Regex("^[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$")
 
+		@Suppress("unused")
 		fun isValidDefaultId(id: String?): Boolean =
-			if (id.isNullOrEmpty()) false else validDefaultRegex.matches(id)
+			!id.isNullOrEmpty() && validDefaultRegex.matches(id)
 
 		fun isValidId(id: String?): Boolean =
-			if (id.isNullOrEmpty()) false else validRegex.matches(id)
+			!id.isNullOrEmpty() && validRegex.matches(id)
 	}
 
 	@Parcelize

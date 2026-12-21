@@ -323,8 +323,8 @@ class WebGuiActivity : StateDialogActivity() {
 								Intent::class.java
 							)
 							val intent = Intent(Proxy.PROXY_CHANGE_ACTION)
-							val CLASS_NAME = "android.net.ProxyInfo"
-							val cls = Class.forName(CLASS_NAME)
+							val className = "android.net.ProxyInfo"
+							val cls = Class.forName(className)
 							val constructor: Constructor<*> = cls.getConstructor(
 								String::class.java,
 								Integer.TYPE,

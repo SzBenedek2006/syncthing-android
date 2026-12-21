@@ -134,7 +134,7 @@ abstract class StateDialogActivity : SyncthingActivity() {
 			message.append(this.getResources().getString(R.string.syncthing_disabled_message))
 			val reasons: MutableList<BlockerReason?> =
 				service?.currentRunConditionCheckResult!!.blockReasons
-			if (!reasons.isEmpty()) {
+			if (reasons.isNotEmpty()) {
 				message.append("\n")
 				message.append("\n")
 				message.append(

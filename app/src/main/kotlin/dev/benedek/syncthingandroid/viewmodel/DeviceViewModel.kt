@@ -140,7 +140,7 @@ class DeviceViewModel : ViewModel() {
 	}
 
 	fun loadFolderList() {
-		// TODO
+		// FIXME
 	}
 
 	fun onDelete(onFinish: () -> Unit) {

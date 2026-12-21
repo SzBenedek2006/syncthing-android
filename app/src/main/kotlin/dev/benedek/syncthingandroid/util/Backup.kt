@@ -38,7 +38,7 @@ fun exportConfig(context: Context, service: SyncthingService?) {
 		)
 
 		try {
-			files.forEach { (source, dest) ->
+			files.forEach { [source, dest] ->
 				source.copyTo(File(Constants.EXPORT_PATH, dest), true)
 			}
 		} catch (e: IOException) {

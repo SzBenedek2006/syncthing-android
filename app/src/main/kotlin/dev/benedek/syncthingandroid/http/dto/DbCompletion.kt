@@ -58,6 +58,7 @@ data class DbCompletion(
 	 * }
 	 * ```
 	 */
+	@Suppress("unused")
 	enum class RemoteState {
 		@SerializedName("unknown")
 		UNKNOWN,

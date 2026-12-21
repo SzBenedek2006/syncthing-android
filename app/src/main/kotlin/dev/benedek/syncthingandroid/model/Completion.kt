@@ -39,8 +39,8 @@ class Completion {
 		for (deviceId in deviceFolderMap.keys) {
 			deviceFound = false
 			if (newDevices != null) {
-				for (device in newDevices) {
-					if (device.deviceID == deviceId) {
+				for ((deviceID) in newDevices) {
+					if (deviceID == deviceId) {
 						deviceFound = true
 						break
 					}
@@ -57,13 +57,13 @@ class Completion {
 
 		// Handle devices that were added to the config.
 		if (newDevices != null) {
-			for (device in newDevices) {
-				if (!deviceFolderMap.containsKey(device.deviceID)) {
+			for ((deviceID) in newDevices) {
+				if (!deviceFolderMap.containsKey(deviceID)) {
 					Log.v(
 						TAG,
-						"updateFromConfig: Add device '" + device.deviceID + "' to cache model"
+						"updateFromConfig: Add device '$deviceID' to cache model"
 					)
-					deviceFolderMap[device.deviceID] = HashMap()
+					deviceFolderMap[deviceID] = HashMap()
 				}
 			}
 		}
@@ -71,8 +71,8 @@ class Completion {
 		// Handle folders that were removed from the config.
 		val removedFolders: MutableList<String?> = ArrayList()
 		var folderFound: Boolean
-		for (device in deviceFolderMap.entries) {
-			for (folderId in device.value.keys) {
+		for ([_, value] in deviceFolderMap) {
+			for (folderId in value.keys) {
 				folderFound = false
 				if (newFolders != null) {
 					for (folder in newFolders) {
@@ -95,14 +95,14 @@ class Completion {
 		// Handle folders that were added to the config.
 		if (newFolders != null && newDevices != null) {
 			for (folder in newFolders) {
-				for (device in newDevices) {
-					if (folder?.getDevice(device.deviceID) != null) {
+				for ((deviceID) in newDevices) {
+					if (folder?.getDevice(deviceID) != null) {
 						// folder is shared with device.
-						folderMap = deviceFolderMap[device.deviceID]
+						folderMap = deviceFolderMap[deviceID]
 						if (!folderMap!!.containsKey(folder.id)) {
 							Log.v(
 								TAG, "updateFromConfig: Add folder '" + folder.id +
-										"' shared with device '" + device.deviceID + "' to cache model."
+										"' shared with device '" + deviceID + "' to cache model."
 							)
 							folderMap[folder.id] = DbCompletion()
 						}
@@ -121,8 +121,8 @@ class Completion {
 		var sumCompletion = 0.0
 		val folderMap = deviceFolderMap[deviceId]
 		if (folderMap != null) {
-			for (folder in folderMap.entries) {
-				sumCompletion += folder.value!!.completion
+			for ([_, value] in folderMap) {
+				sumCompletion += value!!.completion
 				folderCount++
 			}
 		}

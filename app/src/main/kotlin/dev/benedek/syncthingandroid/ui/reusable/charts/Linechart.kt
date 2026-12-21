@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.compose.cartesian.data.CartesianLayerRangeProvider
-import com.patrykandpatrick.vico.compose.cartesian.data.lineSeries
+import com.patrykandpatrick.vico.compose.cartesian.data.lineModel
 import com.patrykandpatrick.vico.compose.cartesian.layer.LineCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLine
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
@@ -37,7 +37,7 @@ fun ComposeBasicLineChart(
 	LaunchedEffect(values, maxValue) {
 		modelProducer.runTransaction {
 			// Learn more: https://patrykandpatrick.com/z5ah6v.
-			lineSeries { series(values) }
+			lineModel { series(values) }
 		}
 	}
 	if (render) {
@@ -99,7 +99,7 @@ private fun ComposeBasicLineChartPreview() {
 	runBlocking {
 		modelProducer.runTransaction {
 			// Learn more: https://patrykandpatrick.com/z5ah6v.
-			lineSeries { series(13, 8, 7, 12, 1, 15, 14, 0, 11, 6, 12, 0, 11, 12, 11) }
+			lineModel { series(13, 8, 7, 12, 1, 15, 14, 0, 11, 6, 12, 0, 11, 12, 11) }
 		}
 	}
 	SyncthingandroidTheme(ThemeControls.PREVIEW_DARK_THEME, ThemeControls.isMonetEnabled) {

@@ -1,16 +1,12 @@
 package dev.benedek.syncthingandroid.http
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
 import androidx.core.net.toUri
 import dev.benedek.syncthingandroid.service.Constants.getHttpsCertFile
 import io.ktor.client.HttpClient
-import io.ktor.client.call.body
 import io.ktor.client.engine.android.Android
-import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.request
 import io.ktor.client.request.setBody
@@ -82,28 +78,6 @@ abstract class ApiRequest internal constructor(
 				listener?.invoke(response.bodyAsText())
 			} catch (e: Exception) {
 				errorListener?.invoke(e)
-				Log.w(TAG, "Request to $uri failed with exception ${e.javaClass.name}: ${e.message}")
-			}
-		}
-	}
-
-	/**
-	 * Opens the connection, then returns success status and response bitmap.
-	 */
-	fun makeImageRequest(
-		uri: Uri,
-		onImageSuccessListener: ((result: Bitmap?) -> Unit)?,
-		onErrorListener: ((error: Throwable?) -> Unit)?
-	) {
-		scope.launch {
-			try {
-				val bytes = client.get(uri.toString()) {
-					header(HEADER_API_KEY, apiKey)
-				}.body<ByteArray>()
-				val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-				onImageSuccessListener?.invoke(bitmap)
-			} catch (e: Exception) {
-				onErrorListener?.invoke(e)
 				Log.w(TAG, "Request to $uri failed with exception ${e.javaClass.name}: ${e.message}")
 			}
 		}

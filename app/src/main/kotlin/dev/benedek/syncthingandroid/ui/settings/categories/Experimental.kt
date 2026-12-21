@@ -11,14 +11,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.preference.PreferenceManager
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.service.Constants
 import dev.benedek.syncthingandroid.ui.reusable.preventClicksWhenExiting
@@ -31,11 +29,6 @@ import me.zhanghai.compose.preference.textFieldPreference
 
 @Composable
 fun Experimental(contentPadding: PaddingValues, viewModel: SettingsViewModel) {
-	val context = LocalContext.current
-	val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-
-
-
 	LazyColumn(
 		modifier = Modifier
 			.fillMaxSize()

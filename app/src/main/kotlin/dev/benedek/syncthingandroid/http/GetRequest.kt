@@ -7,6 +7,7 @@ import java.net.URL
 /**
  * Performs a GET request to the Syncthing API
  */
+@Suppress("unused")
 class GetRequest(
 	context: Context,
 	url: URL,

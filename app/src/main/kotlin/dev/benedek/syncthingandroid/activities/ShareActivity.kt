@@ -131,7 +131,7 @@ class ShareActivity : StateDialogActivity() {
 
 		if (compose) {
 			setContent {
-				SyncthingandroidTheme() {
+				SyncthingandroidTheme {
 					ShareScreen(
 						files = viewModel.files,
 						folders = viewModel.folders,
@@ -369,10 +369,8 @@ class ShareActivity : StateDialogActivity() {
 			var copied = 0
 			var ignored = 0
 
-			var progress: ProgressDialog? = null
-
 			// shareActivity cannot be null before the task executes.
-			progress = ProgressDialog.show(
+			val progress: ProgressDialog? = ProgressDialog.show(
 				this@ShareActivity, null,
 				getString(R.string.sharing_files_progress), true
 			)
@@ -383,15 +381,15 @@ class ShareActivity : StateDialogActivity() {
 				}
 
 				var errorFlag = false
-				for (entry in files.entries) {
+				for ((key, value) in files) {
 					var inputStream: InputStream? = null
 					try {
-						val outFile = File(directory, entry.value)
+						val outFile = File(directory, value)
 						if (outFile.isFile) {
 							ignored++
 							continue
 						}
-						inputStream = contentResolver.openInputStream(entry.key)
+						inputStream = contentResolver.openInputStream(key)
 						if (inputStream != null)
 							outFile.outputStream().use { outputStream ->
 								inputStream.copyTo(outputStream)
@@ -401,7 +399,7 @@ class ShareActivity : StateDialogActivity() {
 						Log.e(
 							TAG, String.format(
 								"Can't find input file \"%s\" to copy",
-								entry.key
+								key
 							), e
 						)
 						errorFlag = true
@@ -409,7 +407,7 @@ class ShareActivity : StateDialogActivity() {
 						Log.e(
 							TAG, String.format(
 								"IO exception during file \"%s\" sharing",
-								entry.key
+								key
 							), e
 						)
 						errorFlag = true

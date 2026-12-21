@@ -75,6 +75,7 @@ import dev.benedek.syncthingandroid.viewmodel.FirstStartViewModel
 import kotlinx.coroutines.launch
 
 val LocalIsLandscape = compositionLocalOf { false }
+@Suppress("unused")
 private const val TAG = "FirstStart.kt"
 
 @Composable
@@ -156,11 +157,7 @@ fun FirstStartScreen(
 				onBack = ::onBack,
 				onNext = ::onNext,
 				canAdvance = { noToast ->
-					if (pagerState.currentPage < slides.size) {
-						viewModel.canAdvance(slides[pagerState.currentPage], context, noToast)
-					} else {
-						false
-					}
+					pagerState.currentPage < slides.size && viewModel.canAdvance(slides[pagerState.currentPage], context, noToast)
 				},
 				slide = viewModel.slides[pagerState.currentPage],
 				modifier = Modifier.safeDrawingPadding()

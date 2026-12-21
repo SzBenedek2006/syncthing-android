@@ -19,19 +19,18 @@ import dev.benedek.syncthingandroid.http.dto.Config
 import dev.benedek.syncthingandroid.http.dto.Config.Gui
 import dev.benedek.syncthingandroid.http.dto.DbCompletion
 import dev.benedek.syncthingandroid.http.dto.DbStatus
+import dev.benedek.syncthingandroid.http.dto.Event
 import dev.benedek.syncthingandroid.http.dto.PendingDevice
 import dev.benedek.syncthingandroid.http.dto.PendingFolder
 import dev.benedek.syncthingandroid.http.dto.SystemConnections
 import dev.benedek.syncthingandroid.http.dto.SystemStatus
 import dev.benedek.syncthingandroid.model.Completion
 import dev.benedek.syncthingandroid.model.Device
-import dev.benedek.syncthingandroid.http.dto.Event
 import dev.benedek.syncthingandroid.model.Folder
 import dev.benedek.syncthingandroid.model.IgnoredFolder
 import dev.benedek.syncthingandroid.model.Options
 import dev.benedek.syncthingandroid.model.RemoteIgnoredDevice
 import dev.benedek.syncthingandroid.util.atMostSdk
-import java.lang.reflect.Type
 import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -435,17 +434,6 @@ class RestApi(
 			config?.gui = newGui
 			config?.options = newOptions
 		}
-	}
-
-	/**
-	 * Returns a deep copy of object.
-	 *
-	 *
-	 * This method uses Gson and only works with objects that can be converted with Gson.
-	 */
-	private fun <T> deepCopy(source: T?, type: Type): T? {
-		val gson = Gson()
-		return gson.fromJson<T?>(gson.toJson(source, type), type)
 	}
 
 	/**

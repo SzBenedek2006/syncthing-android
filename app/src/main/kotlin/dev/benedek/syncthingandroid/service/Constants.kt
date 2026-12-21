@@ -184,6 +184,7 @@ object Constants {
 	/**
 	 * These are the request codes used when requesting the permissions.
 	 */
+	@Suppress("unused")
 	enum class PermissionRequestType {
 		LOCATION, LOCATION_BACKGROUND, STORAGE
 	}

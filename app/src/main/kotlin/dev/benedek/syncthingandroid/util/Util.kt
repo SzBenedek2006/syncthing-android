@@ -24,6 +24,7 @@ import java.text.DecimalFormat
 import kotlin.math.log10
 import kotlin.math.pow
 
+@Suppress("LocalVariableName")
 object Util {
 	private const val TAG = "SyncthingUtil"
 
@@ -31,10 +32,12 @@ object Util {
 	 * Copies the given device ID to the clipboard (and shows a Toast telling about it).
 	 *
 	 * @param id The device ID to copy.
+	 * TODO: Why unused
 	 */
 	fun copyDeviceId(context: Context, id: String?) {
 		val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 		val clip = ClipData.newPlainText(context.getString(R.string.device_id), id)
+		@Suppress("UsePropertyAccessSyntax") // False positive
 		clipboard.setPrimaryClip(clip)
 		/**
 		 * From android 13, a system shows when app copied to clipboard
@@ -243,6 +246,7 @@ object Util {
 	/**
 	 * Logs the value to DEBUG channel then returns the value.
 	 */
+	@Suppress("unused")
 	inline fun <V, T> logD(value: V, tag: T): V {
 		Log.d(tag?.toString(), value.toString())
 		return value

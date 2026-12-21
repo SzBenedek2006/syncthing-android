@@ -52,15 +52,15 @@ class ShareViewModel : ViewModel() {
 
 
 			withContext(Dispatchers.IO) {
-				for (entry in files.entries) {
+				for ((key, value) in files) {
 					var inputStream: InputStream? = null
 					try {
-						val outFile = File(directory, entry.value)
+						val outFile = File(directory, value)
 						if (outFile.isFile) {
 							ignored++
 							continue
 						}
-						inputStream = contentResolver.openInputStream(entry.key)
+						inputStream = contentResolver.openInputStream(key)
 						if (inputStream != null)
 							outFile.outputStream().use { outputStream ->
 								inputStream.copyTo(outputStream)
@@ -70,7 +70,7 @@ class ShareViewModel : ViewModel() {
 						Log.e(
 							this@ShareViewModel.toString(), String.format(
 								"Can't find input file \"%s\" to copy",
-								entry.key
+								key
 							), e
 						)
 						error = true
@@ -78,7 +78,7 @@ class ShareViewModel : ViewModel() {
 						Log.e(
 							this@ShareViewModel.toString(), String.format(
 								"IO exception during file \"%s\" sharing",
-								entry.key
+								key
 							), e
 						)
 						error = true

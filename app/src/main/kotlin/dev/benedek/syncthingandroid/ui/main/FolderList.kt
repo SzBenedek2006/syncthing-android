@@ -51,7 +51,6 @@ import dev.benedek.syncthingandroid.ui.theme.extendedColorScheme
 import dev.benedek.syncthingandroid.util.ThemeControls
 import dev.benedek.syncthingandroid.util.Util.readableFileSize
 import dev.benedek.syncthingandroid.util.openFolder
-import dev.benedek.syncthingandroid.viewmodel.FolderViewModel
 import java.io.File
 import kotlin.math.roundToInt
 
@@ -213,10 +212,10 @@ fun FolderListItem(
 
 @Composable
 fun getStatusColor(dbStatus: DbStatus): Color {
-	val blue = MaterialTheme.extendedColorScheme.blue.color
-	val green = MaterialTheme.extendedColorScheme.green.color
-	val red = MaterialTheme.extendedColorScheme.red.color
-	val yellow = MaterialTheme.extendedColorScheme.yellow.color
+	val blue = extendedColorScheme.blue.color
+	val green = extendedColorScheme.green.color
+	val red = extendedColorScheme.red.color
+	val yellow = extendedColorScheme.yellow.color
 
 
 

@@ -2,6 +2,7 @@ package dev.benedek.syncthingandroid.model
 
 import android.text.TextUtils
 
+@Suppress("unused")
 data class IgnoredFolder(
 	var time: String = "",
 	var id: String = "",

@@ -38,22 +38,22 @@ fun SettingEntry(
 
 @Composable
 fun SettingCategory() {
-	// TODO
+	// FIXME
 }
 
 @Composable
 fun SelectionSetting() {
-	// TODO
+	// FIXME
 }
 
 @Composable
 fun MultiSelectionSetting() {
-	// TODO
+	// FIXME
 }
 
 @Composable
 fun TextInputSetting() {
-	// TODO
+	// FIXME
 }
 
 @Composable
@@ -117,7 +117,7 @@ fun SettingsAlertDialog(
 @Composable
 fun SettingsComponentsPreview() {
 	SyncthingandroidTheme(dynamicColor = ThemeControls.isMonetEnabled) {
-		Column() {
+		Column {
 			Spacer(Modifier.size(200.dp))
 			SelectionSetting()
 			MultiSelectionSetting()

@@ -437,7 +437,7 @@ val LocalExtendedColors = staticCompositionLocalOf {
 		yellow = unspecified_scheme
 	)
 }
-val MaterialTheme.extendedColorScheme: ExtendedColorScheme
+val extendedColorScheme: ExtendedColorScheme
 	@Composable
 	@ReadOnlyComposable
 	get() = LocalExtendedColors.current

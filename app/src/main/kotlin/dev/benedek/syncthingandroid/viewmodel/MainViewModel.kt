@@ -141,9 +141,13 @@ class MainViewModel : ViewModel() {
 					if (info != null) {
 						systemStatus = info
 						systemStatusHistory.add(info)
-						announceTotal = systemStatus!!.discoveryMethods
-						announceConnected =
-							announceTotal - (systemStatus!!.discoveryErrors?.size ?: 0)
+						announceTotal = systemStatus!!.discoveryStatus?.size ?: 0
+						announceConnected = announceTotal - (
+								systemStatus!!.discoveryStatus
+									?.mapValues { it.value.error }
+									?.filterValues { it != null }
+									?.size ?: 0
+								)
 						announceConnectedHistory.add(announceConnected)
 						while (announceConnectedHistory.size > HISTORY_MAX_SIZE) {
 							announceConnectedHistory.remove(announceConnectedHistory.first())
@@ -212,8 +216,8 @@ class MainViewModel : ViewModel() {
 		val folders = api?.folders?.filterNotNull()?.sortedWith(getFolderComparator()) ?: return
 		this.folders = folders
 
-		for (folder in folders) {
-			val folderId = folder.id ?: continue
+		for ((id) in folders) {
+			val folderId = id ?: continue
 
 			api?.getFolderStatus(folderId) { returnedId, status ->
 				dbStatuses.update { currentMap ->

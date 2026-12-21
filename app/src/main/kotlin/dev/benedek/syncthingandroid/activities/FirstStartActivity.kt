@@ -16,7 +16,6 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.core.content.edit
 import androidx.core.graphics.toColorInt
 import androidx.core.net.toUri
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.preference.PreferenceManager
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.service.Constants
@@ -39,7 +38,7 @@ class FirstStartActivity : ThemedAppCompatActivity() {
 	}
 
 	override fun onCreate(savedInstanceState: Bundle?) {
-		val splashScreen = installSplashScreen()
+		// val splashScreen = installSplashScreen()
 		super.onCreate(savedInstanceState)
 		val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
 

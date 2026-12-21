@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -51,7 +50,6 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.material.icons.outlined.VpnKey
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -73,7 +71,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -92,13 +89,13 @@ import dev.benedek.syncthingandroid.ui.icons.FolderManaged
 import dev.benedek.syncthingandroid.ui.icons.LabelOutline
 import dev.benedek.syncthingandroid.ui.icons.SyncEye
 import dev.benedek.syncthingandroid.ui.reusable.AppDropDownMenu
-import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
-import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.reusable.cards.WarningCard
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.ComposeDialog
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.CustomDialog
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.DeleteDialog
 import dev.benedek.syncthingandroid.ui.reusable.dialogs.SingleSelectDialog
+import dev.benedek.syncthingandroid.ui.reusable.layout.AppScaffold
+import dev.benedek.syncthingandroid.ui.reusable.layout.ThemedHorizontalDivider
 import dev.benedek.syncthingandroid.ui.reusable.textfields.AppTextField
 import dev.benedek.syncthingandroid.ui.reusable.tiles.OptionTile
 import dev.benedek.syncthingandroid.ui.theme.SyncthingandroidTheme
@@ -336,7 +333,7 @@ fun FolderScreen(
 						}
 					}
 				}
-				if (state.nestedWith?.path != null && state.acceptedNestedFolderRisk == false) {
+				if (state.nestedWith?.path != null && !state.acceptedNestedFolderRisk) {
 					var msg = ""
 					if (state.isSubDir) {
 						msg = if (state.nestedWith.label != null) {
@@ -380,7 +377,7 @@ fun FolderScreen(
 
 				var showItems by rememberSaveable { mutableStateOf(false) }
 				Surface(tonalElevation = if (showItems) 4.dp else 0.dp) {
-					Column() {
+					Column {
 						val rotationAmount: Float? = if (showItems) 180f else 0f
 						OptionTile(
 							title = stringResource(R.string.devices),
@@ -493,7 +490,6 @@ fun FolderScreen(
 		/**
 		 * This is needed due another horrible bug in Android
 		 */
-		val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
 		val isSoftwareKeyboardVisible =
 			WindowInsets.isImeVisible // && imeBottom > 0 TODO: (maybe needed?)
 
@@ -647,7 +643,6 @@ fun DeviceListSection(
 	}
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VersioningDialog(
 	title: String? = null,

@@ -227,14 +227,14 @@ fun NotificationCard(
 @Preview(showSystemUi = false, uiMode = UI_MODE_NIGHT_YES)
 @Composable
 private fun NotificationCardPreview() {
-	SyncthingandroidTheme() {
+	SyncthingandroidTheme {
 		NotificationCard(
 			Notification(
 				id = 0,
 				icon = Icons.Outlined.Folder,
 				title = "New folder request.",
 				description = "Device XYXDDLOL wants to share folder 'abcdjfdklé'.",
-				actions = listOf(NotificationAction("Click", {}), NotificationAction("Click me too", {}))
+				actions = listOf(NotificationAction("Click") {}, NotificationAction("Click me too") {})
 			)
 		)
 	}
@@ -244,8 +244,8 @@ private fun NotificationCardPreview() {
 @Preview(uiMode = UI_MODE_NIGHT_YES)
 @Composable
 private fun NotificationContainerPreview() {
-	SyncthingandroidTheme() {
-		Column() {
+	SyncthingandroidTheme {
+		Column {
 			NotificationContainer(
 				notificationCard = { NotificationCard(it) },
 				notifications = List(1) {
@@ -255,8 +255,8 @@ private fun NotificationContainerPreview() {
 						title = "New folder request.",
 						description = "Device XYXDDLOL wants to share folder 'abcdjfdklé'.",
 						actions = listOf(
-							NotificationAction("Click", {}),
-							NotificationAction("Click me too", {})
+							NotificationAction("Click") {},
+							NotificationAction("Click me too") {}
 						)
 					)
 				},
@@ -271,8 +271,8 @@ private fun NotificationContainerPreview() {
 						title = "New folder request.",
 						description = "Device XYXDDLOL wants to share folder 'abcdjfdklé'.",
 						actions = listOf(
-							NotificationAction("Click", {}),
-							NotificationAction("Click me too", {})
+							NotificationAction("Click") {},
+							NotificationAction("Click me too") {}
 						)
 					)
 				},

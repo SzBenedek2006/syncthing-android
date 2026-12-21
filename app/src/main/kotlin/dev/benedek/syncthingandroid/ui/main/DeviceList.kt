@@ -150,9 +150,9 @@ fun getLocalizedDeviceStatus(
 	context: Context
 ): LocalizedDeviceStatus {
 	val onSurface = MaterialTheme.colorScheme.onSurface
-	val blue = MaterialTheme.extendedColorScheme.blue.color
-	val green = MaterialTheme.extendedColorScheme.green.color
-	val red = MaterialTheme.extendedColorScheme.red.color
+	val blue = extendedColorScheme.blue.color
+	val green = extendedColorScheme.green.color
+	val red = extendedColorScheme.red.color
 
 
 

@@ -122,10 +122,6 @@ class MainActivity : StateDialogActivity() {
 		viewModel.stopFetchSystemData()
 	}
 
-	override fun onDestroy() {
-		super.onDestroy()
-	}
-
 	override fun onServiceConnected(componentName: ComponentName?, iBinder: IBinder?) {
 		super.onServiceConnected(componentName, iBinder)
 

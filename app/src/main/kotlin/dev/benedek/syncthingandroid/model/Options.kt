@@ -9,6 +9,7 @@ import com.google.gson.annotations.SerializedName
  * I have to link to the DEPRECATED /rest/system/config
  * [endpoint](https://docs.syncthing.net/v2.1.0/rest/system-config-get.html).
  */
+@Suppress("unused")
 data class Options(
 	var listenAddresses: Array<String?>? = null,
 	var globalAnnounceServers: Array<String?>? = null,

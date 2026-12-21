@@ -7,6 +7,7 @@ package dev.benedek.syncthingandroid.http.dto
  * TODO: Write docs for all properties
  * @property sys RAM used in bytes
  */
+@Suppress("unused")
 class SystemStatus {
 	var alloc: Long = 0
 	var connectionServiceStatus: Map<String, ConnectionServiceStatusEntry>? = null

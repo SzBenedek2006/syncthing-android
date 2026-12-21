@@ -1,11 +1,9 @@
 package dev.benedek.syncthingandroid.util
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.os.Build
 import android.os.Environment
 import android.util.Log
-import androidx.preference.PreferenceManager
 import dev.benedek.syncthingandroid.R
 import dev.benedek.syncthingandroid.service.Constants
 import dev.benedek.syncthingandroid.service.SyncthingRunnable
@@ -34,11 +32,6 @@ import kotlin.random.Random
 class ConfigXml(private val context: Context) {
 	class OpenConfigException : RuntimeException()
 
-	private val preferences: SharedPreferences by lazy {
-		PreferenceManager.getDefaultSharedPreferences(
-			context
-		)
-	}
 	private val configFile: File = Constants.getConfigFile(this.context)
 
 	private lateinit var config: Document
@@ -119,7 +112,7 @@ class ConfigXml(private val context: Context) {
 	 * username/password, and disables weak hash checking.
 	 */
 	fun updateIfNeeded() {
-		var changed = false
+		var changed: Boolean
 
 		/* Perform one-time migration tasks on syncthing's config file when coming from an older config version. */
 		changed = migrateSyncthingOptions()
@@ -316,7 +309,7 @@ class ConfigXml(private val context: Context) {
 		folder.setAttribute("type", Constants.FOLDER_TYPE_SEND_ONLY)
 		folder.setAttribute("fsWatcherEnabled", "true")
 		folder.setAttribute("fsWatcherDelayS", "10")
-		return true
+		return true // FIXME
 	}
 
 
