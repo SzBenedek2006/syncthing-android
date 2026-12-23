@@ -32,4 +32,4 @@ jobs:
         cache-provider: basic
 
     - name: Build with Gradle
-      run: ./gradlew assembleDebug --no-build-cache --no-configuration-cache --no-daemon
+      run: ./gradlew assembleDebug
