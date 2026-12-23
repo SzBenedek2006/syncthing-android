@@ -48,6 +48,10 @@ dependencies {
 
 	implementation(libs.me.zhanghai.compose.preference)
 	implementation(libs.com.patrykandpatrick.vico.compose)
+
+
+	// Test
+	testImplementation(libs.junit)
 }
 
 
