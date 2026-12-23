@@ -329,6 +329,13 @@ class FolderViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
 		}
 	}
 
+	/**
+	 * Saves the config by running checks then calling [RestApi.createFolder]
+	 * or [RestApi.updateFolder] if it already exists.
+	 *
+	 * Device id differs from web gui: we don't trim spaces as they are valid ids.
+	 * TODO: Should show a warning when using weird ids like "           b    "
+	 */
 	fun onSave(context: Context, onFinish: () -> Unit) {
 		val currentApi = api
 
