@@ -778,6 +778,15 @@ Wenn Sie diese Berechtigung ablehnen, können Sie auf diese Funktionen nur über
 	<!-- TODO: Remove or change this placeholder text -->
 	<string name="default_indicator">Standard</string>
 
-	<!-- Messages copied directly from syncthing last updated as of v2.1.6 -->
+	<!-- Messages copied from syncthing. Last updated in v2.1.6 -->
+	<!-- If you want to help translate, please check if a translation already exists in syncthing/gui/default/assets/lang/ -->
+
+	<!-- lang-en.json:523 -->
+	<!-- lang-en.json:524 -->
+
+	<!-- lang-en.json:521 -->
+	<!-- lang-en.json:522 -->
+
+
 
 </resources>

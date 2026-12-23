@@ -777,6 +777,15 @@ Om du nekar denna behörighet kan du endast komma åt dessa funktioner via webbg
 	<string name="enable_notification_permission">Aktivera meddelandebehörighet</string>
 	<!-- TODO: Remove or change this placeholder text -->
 
-	<!-- Messages copied directly from syncthing last updated as of v2.1.6 -->
+	<!-- Messages copied from syncthing. Last updated in v2.1.6 -->
+	<!-- If you want to help translate, please check if a translation already exists in syncthing/gui/default/assets/lang/ -->
+
+	<!-- lang-en.json:523 -->
+	<!-- lang-en.json:524 -->
+
+	<!-- lang-en.json:521 -->
+	<!-- lang-en.json:522 -->
+
+
 
 </resources>

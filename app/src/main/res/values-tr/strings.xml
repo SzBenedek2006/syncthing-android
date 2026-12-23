@@ -777,6 +777,15 @@ Bu izni reddederseniz, bu özelliklere yalnızca web arayüzü üzerinden erişe
 	<string name="enable_notification_permission">Bildirim İznini etkinleştir</string>
 	<!-- TODO: Remove or change this placeholder text -->
 
-	<!-- Messages copied directly from syncthing last updated as of v2.1.6 -->
+	<!-- Messages copied from syncthing. Last updated in v2.1.6 -->
+	<!-- If you want to help translate, please check if a translation already exists in syncthing/gui/default/assets/lang/ -->
+
+	<!-- lang-en.json:523 -->
+	<!-- lang-en.json:524 -->
+
+	<!-- lang-en.json:521 -->
+	<!-- lang-en.json:522 -->
+
+
 
 </resources>
