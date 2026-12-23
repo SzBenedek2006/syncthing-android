@@ -37,7 +37,7 @@ data class Folder(
 ) : Parcelable {
 	companion object {
 		private val validDefaultRegex = Regex("^[a-z0-9]{5}-[a-z0-9]{5}$")
-		private val validRegex = Regex("^[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$")
+		private val validRegex = Regex("^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$")
 
 		@Suppress("unused")
 		fun isValidDefaultId(id: String?): Boolean =
